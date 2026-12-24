@@ -1,2 +1,97 @@
-# woosunghollenhorst.github.io
-My portfolio as a record box
+# Record box portfolio
+
+The portfolio of Woo-Sung Hollenhorst: a record box that opens to a turntable and a wall of records. Each record is a project or a chapter, with its own jazz tune.
+
+It is a plain website with no build step. Open `index.html` in a browser and it runs.
+
+## Where it is online
+
+GitHub Pages shows the `main` branch of this repository at [woosunghollenhorst.github.io](https://woosunghollenhorst.github.io). Every change that is committed here appears on the site by itself, usually within a few minutes. The setting is under **Settings**, **Pages**: deploy from a branch, `main`, `/ (root)`.
+
+The older `my-portfolio` repository has to stay online too. The thesis and the project write-ups are linked from there.
+
+## Change something later
+
+You can do all of this on github.com, also on a phone. Open the file in your repository, press the pencil, change the text and press **Commit changes**. The site updates by itself a few minutes later.
+
+**A new place on the map:** open `js/places.js` and type the country on a new line, in English or German. The map fills it with its flag and counts it. A few words after it are optional:
+
+```
+Canada
+Canada: Toronto and the lakes. | Toronto und die Seen.
+```
+
+**What you are working on now:** open `js/records.js`, find `id: 'now'` and change the text and the date. The German version is in `js/records-de.js`, under `'now'`.
+
+**A new job on the CV:** open `js/records.js`, find `id: 'cv'` and copy one of the entries under `Experience`. With `from` and `to` it also becomes a groove on the big record. Do the same in `js/records-de.js`.
+
+```js
+{
+  role: 'Job title', place: 'Company, city, country', when: 'Since February 2027',
+  from: '2027-02', to: 'now', mark: 'Co',
+  list: ['What you do.', 'What came out of it.']
+},
+```
+
+**Any other text:** English is in `js/records.js`, German in `js/records-de.js`. A text that is missing in German is shown in English.
+
+## Add a record
+
+Copy this into the list in `js/records.js` and change it. Only `id`, `title`, `about`, `vinyl` and `label` are required. The top of the file explains each field.
+
+```js
+{
+  id: 'new-project',
+  title: 'New project',
+  about: 'What it is',
+  vinyl: '#5b6f3a',
+  label: '#fbe7c8',
+  mark: 'NP',
+  tune: { name: 'Fine-Tuned', file: 'music/sentiment.mp3' },
+  intro: 'One sentence about it.',
+  cover: { bars: [3, 5, 9, 12] },
+  facts: { 'When': '2027', 'Tools': 'Python, SQL' },
+  notes: [
+    { heading: 'The question', text: 'What needed solving?' },
+    { heading: 'What I did', list: ['First step.', 'Second step.'] },
+    { heading: 'How it turned out', text: 'The result.' }
+  ],
+  links: [{ text: 'See the code', url: 'https://github.com/...' }]
+},
+```
+
+Every block ends with a comma. If a comma or quotation mark goes missing, the page tells you. Once it is online, it also names the line.
+
+## Links for applications
+
+| Address | Opens |
+| --- | --- |
+| `https://woosunghollenhorst.github.io/#cv` | the CV |
+| `https://woosunghollenhorst.github.io/?lang=de#cv` | the CV in German |
+| `https://woosunghollenhorst.github.io/#map` | the world map |
+
+Any record works the same way with its `id`. Without `?lang=`, German browsers start in German and all others in English.
+
+## Change the music
+
+The tunes were written for this site, so there is no licence to clear. To use another one, put the `.mp3` in the `music` folder and change `tune` for that record. Do not use commercial recordings without a licence, because the site is public.
+
+## What is where
+
+| File or folder | What it holds |
+| --- | --- |
+| `js/places.js` | The places on the map |
+| `js/records.js` | The English texts, colours and tunes |
+| `js/records-de.js` | The German texts |
+| `js/language.js` | The words on the buttons in both languages |
+| `js/covers.js` | The sleeve pictures, drawn from numbers |
+| `js/career.js` | The big record on the CV, drawn from its dates |
+| `js/player.js` | How the box, player and records behave |
+| `js/room.js` | The map, the lamp, the painting and the plants |
+| `js/world.js`, `js/flags.js` | The outlines of the countries and their flags |
+| `css/style.css` | How it looks |
+| `images`, `music`, `fonts` | The files the site uses |
+
+## Credits
+
+Tunes composed for this site and played on free sampled instruments: Salamander Grand Piano by Alexander Holm (CC BY 3.0), jRhodes3d by jlearman (CC BY), Swirly Drums, Meatbass and Emilyguitar by Karoryfer Samples (CC0), and GeneralUser GS by S. Christian Collins. Fonts: Righteous, Libre Franklin and a few letters of Gugi, all under the SIL Open Font License (see `fonts/OFL.txt`). Country outlines: Natural Earth, public domain. Flags: country-flag-icons, MIT licence (see `js/flags.js`).
