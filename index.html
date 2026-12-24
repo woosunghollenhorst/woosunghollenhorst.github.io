@@ -94,6 +94,7 @@
           <header class="wall-head">
             <button type="button" class="wall-name" id="the-wall-name"></button>
             <nav class="wall-links" aria-label="Contact" data-name="contact"><span id="the-wall-links"></span><button type="button" class="lang" data-word="other" data-name="toOther">Deutsch</button></nav>
+            <button type="button" class="lamp-small" aria-pressed="false" aria-label="Lamp" data-name="lamp"><svg viewBox="0 0 30 34" aria-hidden="true"><path class="foot" d="M15 19v11M9 31h12"/><path class="shade" d="M9.4 3.5h11.2q1 0 1.4.9l5 13.1q.5 1.5-1 1.5H4q-1.5 0-1-1.5l5-13.1q.4-.9 1.4-.9z"/></svg></button>
           </header>
           <ul class="records" id="the-records"></ul>
         </div>
@@ -127,7 +128,8 @@
   <article class="sleeve" id="the-sleeve" tabindex="-1" aria-labelledby="the-sleeve-title" inert>
     <div class="card">
       <div class="card-bar">
-        <button type="button" class="back" id="the-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-word="back">Back to the records</span></button>
+        <button type="button" class="back" id="the-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="long" data-word="back">Back to the records</span><span class="short" data-word="backShort">Records</span></button>
+        <button type="button" class="lamp-small" aria-pressed="false" aria-label="Lamp" data-name="lamp"><svg viewBox="0 0 30 34" aria-hidden="true"><path class="foot" d="M15 19v11M9 31h12"/><path class="shade" d="M9.4 3.5h11.2q1 0 1.4.9l5 13.1q.5 1.5-1 1.5H4q-1.5 0-1-1.5l5-13.1q.4-.9 1.4-.9z"/></svg></button>
         <button type="button" class="lang" data-word="other" data-name="toOther">Deutsch</button>
       </div>
       <div class="card-scroll" id="the-card"></div>

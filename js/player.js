@@ -235,7 +235,7 @@
   function open(instant) {
     if (!closed()) return;
     if (instant) { room.classList.add('is-flat'); scene.style.transition = 'none'; }
-    room.classList.remove('is-closed', 'peek', 'closing');
+    room.classList.remove('is-closed', 'peek', 'closing', 'hush');
     clearTimeout(moving);
     moving = setTimeout(settle, instant || calm.matches ? 0 : 1560);
   }
@@ -256,11 +256,19 @@
     stepBack();
     room.classList.remove('is-flat');
     void room.offsetWidth;                            // let the lid stand upright before it swings
-    room.classList.add('is-closed', 'closing');
-    moving = setTimeout(() => room.classList.remove('closing'), 1560);
+    room.classList.add('is-closed', 'closing', 'hush');
+    moving = setTimeout(() => {
+      room.classList.remove('closing');
+      if (!mouseOnBox()) room.classList.remove('hush');
+    }, 1560);
     clean();
     $('open').focus({ preventScroll: true });
   }
+  // the lid lifts under the mouse, but a mouse that is still there when the box closes has to leave first
+  let mouse = [-1, -1];
+  room.addEventListener('pointermove', e => { mouse = [e.clientX, e.clientY]; }, { passive: true });
+  function mouseOnBox() { const b = $('base').getBoundingClientRect(); return mouse[0] >= b.left && mouse[0] <= b.right && mouse[1] >= b.top && mouse[1] <= b.bottom; }
+  box.addEventListener('pointerleave', () => { if (!room.classList.contains('closing')) room.classList.remove('hush'); });
   function clean() {                                  // the address and the page title without a record
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* not allowed in some previews */ }
     document.title = OWNER.name;
@@ -652,6 +660,7 @@
   }
   addEventListener('hashchange', route);
 
+  upright.addEventListener('change', () => { $('lamp').inert = !closed() && upright.matches; });      // a turned phone
   let resize = 0;
   addEventListener('resize', () => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
   function fit() { if (closed()) stepBack(); hang(); paint(); }

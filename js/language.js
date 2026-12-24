@@ -18,7 +18,7 @@
       pressPlay: 'Press play for the music', noMusic: 'The music for this record is missing.',
       read: 'Read about it', putBack: 'Put it back', back: 'Back to the records', next: 'Next record', on: 'On the player', more: 'More about it', turn: 'One turn is {} years',
       play: 'Play the music', pause: 'Pause the music', playThis: 'Play {}',
-      volume: 'Volume', mute: 'Mute', lamp: 'Lamp',
+      volume: 'Volume', mute: 'Mute', lamp: 'Lamp', backShort: 'Records',
       map: 'World map of the places I’ve been, opens large', mapTitle: 'Where I’ve been', mapClose: 'Close the map',
       mapCount: '{} places so far.', mapRead: 'Point at one to read about it.', mapReadTouch: 'Tap one to read about it.'
     },
@@ -32,7 +32,7 @@
       pressPlay: 'Für die Musik auf Play drücken', noMusic: 'Die Musik zu dieser Platte fehlt.',
       read: 'Lesen', putBack: 'Zurückhängen', back: 'Zurück zu den Platten', next: 'Nächste Platte', on: 'Auf dem Teller', more: 'Mehr dazu', turn: 'Eine Umdrehung sind {} Jahre',
       play: 'Musik abspielen', pause: 'Musik anhalten', playThis: '{} abspielen',
-      volume: 'Lautstärke', mute: 'Ton aus', lamp: 'Lampe',
+      volume: 'Lautstärke', mute: 'Ton aus', lamp: 'Lampe', backShort: 'Platten',
       map: 'Weltkarte mit den Orten, an denen ich war, öffnet sich groß', mapTitle: 'Wo ich schon war', mapClose: 'Karte schließen',
       mapCount: 'Bisher {} Orte.', mapRead: 'Zum Lesen auf einen zeigen.', mapReadTouch: 'Zum Lesen einen antippen.'
     }

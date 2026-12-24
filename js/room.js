@@ -144,17 +144,17 @@
   document.addEventListener('language', () => { if (atlas.open) { list(); tell(told); } });
 
   /* -------------------------------------------------------------- the lamp */
-  const lamp = $('lamp');
+  const lamps = document.querySelectorAll('.lamp, .lamp-small');     // on a phone the open box hides the lamp, so a small one stands in the box
   function evening(on) {
     root.classList.toggle('evening', on);
-    lamp.setAttribute('aria-pressed', on);
+    lamps.forEach(l => l.setAttribute('aria-pressed', on));
     document.querySelector('meta[name="theme-color"]').content = on ? '#4a2f2b' : '#e7b78d';
     try { sessionStorage.setItem('records-evening', on ? 1 : ''); } catch (e) { /* private window */ }
   }
   let lit = false;
   try { lit = !!sessionStorage.getItem('records-evening'); } catch (e) { /* private window */ }
   evening(lit);
-  lamp.addEventListener('click', e => { e.stopPropagation(); evening(!root.classList.contains('evening')); });
+  lamps.forEach(l => l.addEventListener('click', e => { e.stopPropagation(); evening(!root.classList.contains('evening')); }));
 
   /* ---------------------------------------------------------- the painting */
   const painting = $('painting'), hangs = [-7, 4, 0];
