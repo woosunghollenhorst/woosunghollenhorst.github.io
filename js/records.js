@@ -17,6 +17,9 @@
    mark     one short word or number for the middle of the label
    tune     name and file of the music. Any .mp3 in the music folder works.
             Leave it out and the record borrows one of the others.
+            With by (who plays it), the sleeve gets a line about the music.
+            It can also say when it was recorded (year), link to the
+            musician (url) and name the licence (licence, terms).
    heading  big title on the sleeve (leave out to reuse the title)
    intro    the line below it
    cover    the picture on the sleeve, drawn from your numbers. Choose one:
@@ -61,7 +64,11 @@ window.RECORDS = [
     vinyl: '#c83f27',
     label: '#fbe7c8',
     mark: 'Hi',
-    tune: { name: 'Bensheim Morning', file: 'music/hello.mp3' },
+    tune: {
+      name: 'Vincent in Paris', file: 'music/vincent-in-paris.mp3',
+      by: 'Justin Allan Arnold', url: 'https://www.ifnessfreemusic.com',
+      licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/'
+    },
     heading: 'Hello, I’m Woo-Sung',
     intro: 'Business analytics graduate with a background in sales and project management.',
     cover: { photo: 'images/woo-sung.jpg', alt: 'Woo-Sung in a yellow jumper at a wooden table' },
@@ -410,7 +417,7 @@ window.RECORDS = [
     vinyl: '#7b2f55',
     label: '#f7c9bd',
     mark: '191',
-    tune: { name: 'Add to Basket', file: 'music/thesis.mp3' },
+    tune: { name: 'Worried and Lonesome Blues', file: 'music/worried-and-lonesome-blues.mp3', by: 'James P. Johnson', year: 1923 },
     intro: 'How Covid-19 changed online shopping in Germany.',
     cover: { dots: 145, light: 118 },
     facts: {

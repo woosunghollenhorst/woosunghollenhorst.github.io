@@ -73,7 +73,7 @@
   /* ------------------------------------------------------- one record */
   function disc(rec) {
     const [c1, c2] = [].concat(rec.vinyl), ink = inkOn(rec.label), mark = esc(rec.mark || '');
-    const n = (rec.mark || '').length, size = n > 4 ? 300 / n : [0, 66, 60, 52, 45][n];
+    const n = (rec.mark || '').length, size = n > 4 ? 300 / n : [0, 66, 60, 52, 45][n], tune = (rec.tune || {}).name || '';
     const el = document.createElement('span');
     el.className = 'disc';
     el.style.setProperty('--c1', c1);
@@ -86,7 +86,7 @@
         <g fill="${ink}" text-anchor="middle">
           <text class="label-small" x="100" y="77" style="font-size:${size}px">${mark}</text>
           <g class="label-more"><text class="label-title" x="100" y="134" style="font:650 13.5px var(--text)">${esc(rec.title)}</text>
-          <text x="100" y="152" style="font:500 11px var(--text)">${esc((rec.tune || {}).name || '')}</text></g>
+          <text x="100" y="152" style="font:500 ${Math.min(11, 250 / tune.length)}px var(--text)">${esc(tune)}</text></g>
         </g></svg></span><span class="sheen"></span>`;
     return el;
   }
@@ -492,7 +492,7 @@
     const rec = current && find(current);
     const text = !rec ? word(coarse.matches ? 'dragTouch' : 'drag')
       : broken === current ? esc(word('noMusic'))
-      : `<b>${esc(rec.tune.name)}</b><span>${playing ? esc(rec.title) : word('pressPlay')}</span>`;
+      : `<b${rec.tune.name.length > 20 ? ' class="long"' : ''}>${esc(rec.tune.name)}</b><span>${playing ? esc(rec.title) : word('pressPlay')}</span>`;
     if (now.dataset.text !== text) { now.dataset.text = text; now.innerHTML = text; }          // screen readers hear every change only once
   }
   say();
@@ -544,6 +544,11 @@
       (p.images ? `<div class="shots">${p.images.map(shot).join('')}</div>` : '') + '</section>';
   }
 
+  function credit(t) {                                // who plays the music, and the licence if it has one
+    if (!t.by) return '';
+    return `<p class="music">${word('music', esc(t.name))} ${t.url ? link({ text: t.by, url: t.url }) : esc(t.by)}${t.year ? word('recorded', t.year) : ''}${t.licence ? ` (${link({ text: t.licence, url: t.terms })})` : ''}</p>`;
+  }
+
   function fill(rec, still) {
     const bg = first(rec.vinyl), fg = inkOn(bg), cover = rec.cover || {};
     const main = Array.isArray(rec.vinyl) ? rec.vinyl[1] : rec.label;
@@ -566,6 +571,7 @@
          ${(rec.notes || []).map(part).join('')}
          ${career ? '' : links}
          ${mail ? `<p class="mail">${esc(OWNER.email)}</p>` : ''}
+         ${credit(rec.tune)}
        </div>
        <button type="button" class="next" id="the-next"><span>${word('next')}<b>${esc(next.title)}</b></span></button>`;
     window.careerEntries(rec.notes).forEach(({ job: j }, k) => {               // every entry of the CV gets its little record

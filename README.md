@@ -74,7 +74,20 @@ Any record works the same way with its `id`. Without `?lang=`, German browsers s
 
 ## Change the music
 
-The tunes were written for this site, so there is no licence to clear. To use another one, put the `.mp3` in the `music` folder and change `tune` for that record. Do not use commercial recordings without a licence, because the site is public.
+Put the `.mp3` in the `music` folder and change `tune` for that record in `js/records.js`. With `by`, the sleeve names the musician at the end, which licences like CC BY ask for. `year`, `url`, `licence` and `terms` are optional.
+
+```js
+tune: { name: 'Worried and Lonesome Blues', file: 'music/worried-and-lonesome-blues.mp3', by: 'James P. Johnson', year: 1923 },
+```
+
+The site and this repository are public, so only add a file once the tune and the recording are both free to use.
+
+**Saved for new records.** US protection for these two ends on 31 December 2026, so they can be added from 1 January 2027.
+
+| Tune | Who plays | Length | Where it is |
+| --- | --- | --- | --- |
+| The Pearls | Jelly Roll Morton, piano, 1926 | 3:28 | [Internet Archive](https://archive.org/details/JV-2197-1926-QmY4F6a6CoKxG3vtZ1vuGBPVo5SUNATFq7hJuAMFn11gXn.mp3) |
+| Sweetheart O’ Mine | Jelly Roll Morton, piano, 1926 | 2:55 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vocalion-v1019-e2866.ogg) |
 
 ## Replace the CV
 
@@ -98,4 +111,6 @@ Save the new version as `cv/Woo-Sung-Hollenhorst-CV.pdf`. Take out the address, 
 
 ## Credits
 
-Tunes composed for this site and played on free sampled instruments: Salamander Grand Piano by Alexander Holm (CC BY 3.0), jRhodes3d by jlearman (CC BY), Swirly Drums, Meatbass and Emilyguitar by Karoryfer Samples (CC0), and GeneralUser GS by S. Christian Collins. Fonts: Righteous, Libre Franklin and a few letters of Gugi, all under the SIL Open Font License (see `fonts/OFL.txt`). Country outlines: Natural Earth, public domain. Flags: country-flag-icons, MIT licence (see `js/flags.js`).
+**Music:** “Vincent in Paris” by Justin Allan Arnold ([ifnessfreemusic.com](https://www.ifnessfreemusic.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the silence at both ends trimmed and made slightly quieter. “Worried and Lonesome Blues” played by James P. Johnson, recorded on 28 June 1923, public domain ([Internet Archive](https://archive.org/details/JV-615-1923-QmbyUrWRnD1rYD3Tmzh2rG4pQU5vgvi2MqtubTsAhfSsyu.mp3)). The other eight tunes were composed for this site and are played on free sampled instruments: Salamander Grand Piano by Alexander Holm (CC BY 3.0), jRhodes3d by jlearman (CC BY), Swirly Drums, Meatbass and Emilyguitar by Karoryfer Samples (CC0), and GeneralUser GS by S. Christian Collins.
+
+**Everything else:** Fonts: Righteous, Libre Franklin and a few letters of Gugi, all under the SIL Open Font License (see `fonts/OFL.txt`). Country outlines: Natural Earth, public domain. Flags: country-flag-icons, MIT licence (see `js/flags.js`).
