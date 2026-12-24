@@ -76,6 +76,10 @@ Any record works the same way with its `id`. Without `?lang=`, German browsers s
 
 The tunes were written for this site, so there is no licence to clear. To use another one, put the `.mp3` in the `music` folder and change `tune` for that record. Do not use commercial recordings without a licence, because the site is public.
 
+## Replace the CV
+
+Save the new version as `cv/Woo-Sung-Hollenhorst-CV.pdf`. Take out the address, phone number and date of birth first, since anyone can open it.
+
 ## What is where
 
 | File or folder | What it holds |
@@ -90,7 +94,7 @@ The tunes were written for this site, so there is no licence to clear. To use an
 | `js/room.js` | The map, the lamp, the painting and the plants |
 | `js/world.js`, `js/flags.js` | The outlines of the countries and their flags |
 | `css/style.css` | How it looks |
-| `images`, `music`, `fonts` | The files the site uses |
+| `images`, `music`, `fonts`, `cv` | The files the site uses |
 
 ## Credits
 

@@ -49,13 +49,63 @@ window.GERMAN = {
     title: 'Lebenslauf',
     about: 'Beruf und Studium',
     heading: 'Curriculum Vinyl',
-    intro: 'MSc-Absolvent in Business Analytics mit Erfahrung in Business Intelligence, B2B-Vertrieb und Projektmanagement.',
+    intro: 'MSc-Absolvent in Business Analytics mit Erfahrung in Business Intelligence, Vertrieb und Projektmanagement.',
     links: [
-      { text: 'E-Mail schreiben', url: 'mailto:woohollenhorst@gmail.com' },
+      { text: 'CV laden (PDF, Englisch)', url: 'cv/Woo-Sung-Hollenhorst-CV.pdf' },
+      { text: 'E-Mail', url: 'mailto:woohollenhorst@gmail.com' },
       { text: 'LinkedIn', url: 'https://www.linkedin.com/in/woo-sung-hollenhorst-b05386220/' }
     ],
     notes: [
-      { heading: 'Profil', text: 'Ich nehme Anforderungen von Fachbereichen auf und setze sie in Datenprodukte um: von der Analyse mit SQL und Python bis zu Dashboards in Power BI und Streamlit, die auch Teams ohne technischen Hintergrund nutzen können. Deutsch, Englisch und Koreanisch spreche ich fließend.' },
+      { heading: 'Profil', text: 'Ich begleite Analysen von Anfang bis Ende: von der Datenbereinigung über Prognosen und Machine Learning bis zu Power-BI-Dashboards und Empfehlungen, mit denen auch Teams ohne technischen Hintergrund arbeiten können. Erfahrung habe ich in Deutschland, Polen und Irland gesammelt. Deutsch, Englisch und Koreanisch spreche ich fließend.' },
+      {
+        heading: 'Ausbildung',
+        groove: 1,
+        jobs: [
+          {
+            role: 'MSc Business Analytics', place: 'Dublin City University, Irland', when: 'September 2025 bis September 2026',
+            from: '2025-09', to: '2026-09', mark: 'MSc',
+            list: ['Abschluss mit Upper Second-Class Honours (2.1), umgerechnete deutsche Note 1,2.', 'Schwerpunkte: SQL, Python, Power BI, Quarto und Machine Learning.']
+          },
+          {
+            role: 'BA International Business', place: 'Karlshochschule International University, Karlsruhe', when: 'Oktober 2018 bis Juni 2024',
+            from: '2018-10', to: '2024-06', record: 'thesis', colour: '#f1dcba',
+            list: [
+              'Intercultural Management, mit einem Auslandssemester an der Youngsan University in Südkorea.',
+              'Abschlussnote 2,3.',
+              'Bachelorarbeit: „The impact of the Covid-19 pandemic on the consumer behaviour of online shopping in Germany“.'
+            ]
+          },
+          {
+            role: 'International Baccalaureate Diploma', place: 'Busan International Foreign School, Südkorea', when: '2011 bis 2018', mark: 'IB',
+            list: ['Higher Level: Chemie, Physik und Koreanisch. Standard Level: Englisch, Mathematik und Psychologie.']
+          }
+        ]
+      },
+      {
+        heading: 'Ausgewählte Projekte',
+        groove: 3,
+        jobs: [
+          {
+            role: 'Prädiktive Bestandsoptimierung', place: 'Agvance und Animal Farmacy, mit Python, Power BI, Shopify und Streamlit', when: 'August 2026',
+            month: '2026-08', groove: 'Bestands\u00adoptimierung', record: 'agvance',
+            list: [
+              'Im sechsköpfigen Team entwickelt: ein Dashboard zur Absatzprognose und Bestandsoptimierung für rund 500 Artikel zweier Unternehmen mit gemeinsamem Lager, nach dem CRISP-DM-Prozess.',
+              'Vergleich von Prognoseverfahren aus Statistik, Machine Learning und Deep Learning (ARIMA, SARIMA, XGBoost, LSTM), auch für Artikel mit sporadischer Nachfrage, gestützt auf eine systematische Literaturrecherche nach PRISMA.',
+              'Prototypen in Power BI und Streamlit, finale Version als Streamlit-Dashboard für Lager- und Einkaufsteams.'
+            ]
+          },
+          {
+            role: 'LLM-Sentimentanalyse', place: 'Vergleich zweier Sprachmodelle, mit Python und Machine Learning', when: 'April 2026',
+            month: '2026-04', record: 'sentiment',
+            list: ['Fine-Tuning und Benchmarking eines BERT-Modells gegenüber einem Gemma-Modell zur Sentiment\u00adklassifikation, mit der gesamten Pipeline auf dem eigenen Rechner.']
+          },
+          {
+            role: 'Dashboard zur Betrugserkennung', place: 'Studienprojekt, mit Power BI, Excel und SQL', when: 'November 2025',
+            month: '2025-11', groove: 'Betrugserkennung', record: 'dashboards',
+            list: ['Konzeption eines interaktiven Power-BI-Dashboards, das Muster in Transaktionsdaten sichtbar macht.']
+          }
+        ]
+      },
       {
         heading: 'Berufserfahrung',
         groove: 2,
@@ -88,61 +138,12 @@ window.GERMAN = {
         ]
       },
       {
-        heading: 'Projekte',
-        groove: 3,
-        jobs: [
-          {
-            role: 'Prädiktive Bestandsoptimierung', place: 'Agvance und Animal Farmacy, mit Python, Power BI, Shopify und Streamlit', when: 'August 2026',
-            month: '2026-08', groove: 'Bestands\u00adoptimierung', record: 'agvance',
-            list: [
-              'Im sechsköpfigen Team entwickelt: ein Dashboard zur Absatzprognose und Bestandsoptimierung für rund 500 Artikel zweier Unternehmen mit gemeinsamem Lager, nach dem CRISP-DM-Prozess.',
-              'Vergleich von Prognoseverfahren aus Statistik, Machine Learning und Deep Learning (ARIMA, SARIMA, XGBoost, LSTM), auch für Artikel mit sporadischer Nachfrage, gestützt auf eine systematische Literaturrecherche nach PRISMA.',
-              'Prototypen in Power BI und Streamlit, finale Version als Streamlit-Dashboard für Lager- und Einkaufsteams.'
-            ]
-          },
-          {
-            role: 'LLM-Sentimentanalyse', place: 'Vergleich zweier Sprachmodelle, mit Python und Machine Learning', when: 'April 2026',
-            month: '2026-04', record: 'sentiment',
-            list: ['Fine-Tuning und Benchmarking eines BERT-Modells gegenüber einem Gemma-Modell zur Sentiment\u00adklassifikation, mit der gesamten Pipeline auf dem eigenen Rechner.']
-          },
-          {
-            role: 'Dashboard zur Betrugserkennung', place: 'Studienprojekt, mit Power BI, Excel und SQL', when: 'November 2025',
-            month: '2025-11', groove: 'Betrugserkennung', record: 'dashboards',
-            list: ['Konzeption eines interaktiven Power-BI-Dashboards, das Muster in Transaktionsdaten sichtbar macht.']
-          }
-        ]
-      },
-      {
-        heading: 'Ausbildung',
-        groove: 1,
-        jobs: [
-          {
-            role: 'MSc Business Analytics', place: 'Dublin City University, Irland', when: 'September 2025 bis September 2026',
-            from: '2025-09', to: '2026-09', mark: 'MSc',
-            list: ['Abschluss mit Upper Second-Class Honours (2.1), umgerechnete deutsche Note 1,2.', 'Schwerpunkte: SQL, Python, Power BI, Quarto und Machine Learning.']
-          },
-          {
-            role: 'BA International Business', place: 'Karlshochschule International University, Karlsruhe', when: 'Oktober 2018 bis Juni 2024',
-            from: '2018-10', to: '2024-06', record: 'thesis', colour: '#f1dcba',
-            list: [
-              'Intercultural Management, mit einem Auslandssemester an der Youngsan University in Südkorea.',
-              'Abschlussnote 2,3.',
-              'Bachelorarbeit: „The impact of the Covid-19 pandemic on the consumer behaviour of online shopping in Germany“.'
-            ]
-          },
-          {
-            role: 'International Baccalaureate Diploma', place: 'Busan International Foreign School, Südkorea', when: '2011 bis 2018', mark: 'IB',
-            list: ['Higher Level: Chemie, Physik und Koreanisch. Standard Level: Englisch, Mathematik und Psychologie.']
-          }
-        ]
-      },
-      {
         heading: 'Kenntnisse, und wo ich sie eingesetzt habe',
         text: 'Jede kleine Platte ist ein Job oder ein Projekt. Ein Klick führt zu den Details.',
         skills: [
-          ['Power BI', ['te', 'agvance', 'dashboards']],
           ['Python', ['agvance', 'sentiment']],
           ['SQL', ['dashboards']],
+          ['Power BI', ['te', 'agvance', 'dashboards']],
           ['Excel', ['te', 'dashboards']],
           ['PyTorch', ['sentiment']],
           ['Streamlit', ['agvance']],

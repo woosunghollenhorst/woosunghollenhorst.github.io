@@ -113,14 +113,64 @@ window.RECORDS = [
     mark: 'CV',
     tune: { name: 'Straight, No Filler', file: 'music/cv.mp3' },
     heading: 'Curriculum vinyl',
-    intro: 'Business analytics graduate with experience in market intelligence, B2B sales and project management.',
+    intro: 'Business analytics graduate with experience in business intelligence, sales and project management.',
     cover: { career: true },
     links: [
+      { text: 'Download the CV (PDF)', url: 'cv/Woo-Sung-Hollenhorst-CV.pdf' },
       { text: 'Email me', url: 'mailto:woohollenhorst@gmail.com' },
       { text: 'LinkedIn', url: 'https://www.linkedin.com/in/woo-sung-hollenhorst-b05386220/' }
     ],
     notes: [
-      { heading: 'Profile', text: 'I’m used to analysing market, competitor and financial data and presenting the results in Power BI and Excel. I’ve studied in Ireland and South Korea, worked in Germany and Poland, and I’m fluent in English, German and Korean.' },
+      { heading: 'Profile', text: 'I’m comfortable taking analytics work from end to end: data cleaning, forecasting and machine learning, through to Power BI dashboards and recommendations that non-technical teams can act on. My experience comes from Germany, Poland and Ireland, and I’m fluent in English, German and Korean.' },
+      {
+        heading: 'Education',
+        groove: 1,
+        jobs: [
+          {
+            role: 'MSc Business Analytics', place: 'Dublin City University, Ireland', when: 'September 2025 to September 2026',
+            from: '2025-09', to: '2026-09', mark: 'MSc',
+            list: ['Upper second-class honours (2.1), equivalent to a German grade of 1.2.', 'Core work in SQL, Python, Power BI, Quarto and machine learning.']
+          },
+          {
+            role: 'BA International Business', place: 'Karlshochschule International University, Karlsruhe, Germany', when: 'October 2018 to June 2024',
+            from: '2018-10', to: '2024-06', record: 'thesis', colour: '#f1dcba',
+            list: [
+              'Intercultural management, with a semester at Youngsan University in South Korea.',
+              'German grade 2.3, equivalent to a 2.1 honours degree.',
+              'Thesis: “The impact of the Covid-19 pandemic on the consumer behaviour of online shopping in Germany”.'
+            ]
+          },
+          {
+            role: 'International Baccalaureate Diploma', place: 'Busan International Foreign School, South Korea', when: '2011 to 2018', mark: 'IB',
+            list: ['Higher level: chemistry, physics and Korean. Standard level: English, mathematics and psychology.']
+          }
+        ]
+      },
+      {
+        heading: 'Selected projects',
+        groove: 3,
+        jobs: [
+          {
+            role: 'Predictive inventory optimisation', place: 'Agvance and Animal Farmacy, with Python, Power BI, Shopify and Streamlit', when: 'August 2026',
+            month: '2026-08', groove: 'Predictive inventory', record: 'agvance',
+            list: [
+              'In a team of six, built a dashboard for demand forecasting and inventory optimisation. It covers around 500 products of two firms that share a warehouse, and follows the CRISP-DM process.',
+              'Compared forecasting methods from statistics, machine learning and deep learning (ARIMA, SARIMA, XGBoost, LSTM), including products with intermittent demand, based on a systematic literature review (PRISMA).',
+              'Prototyped it in Power BI and Streamlit and delivered the final version in Streamlit for warehouse and purchasing staff.'
+            ]
+          },
+          {
+            role: 'LLM sentiment analysis', place: 'A comparison of two language models, with Python and machine learning', when: 'April 2026',
+            month: '2026-04', record: 'sentiment',
+            list: ['Fine-tuned and benchmarked a BERT model against a Gemma model for sentiment classification, running the full pipeline on my own computer.']
+          },
+          {
+            role: 'Fraud detection dashboard', place: 'Coursework, with Power BI, Excel and SQL', when: 'November 2025',
+            month: '2025-11', record: 'dashboards',
+            list: ['Designed an interactive Power BI dashboard that brings out patterns in transaction data.']
+          }
+        ]
+      },
       {
         heading: 'Experience',
         groove: 2,
@@ -153,61 +203,12 @@ window.RECORDS = [
         ]
       },
       {
-        heading: 'Projects',
-        groove: 3,
-        jobs: [
-          {
-            role: 'Predictive inventory optimisation', place: 'Agvance and Animal Farmacy, with Python, Power BI, Shopify and Streamlit', when: 'August 2026',
-            month: '2026-08', groove: 'Predictive inventory', record: 'agvance',
-            list: [
-              'In a team of six, built a dashboard for demand forecasting and inventory optimisation. It covers around 500 products of two firms that share a warehouse, and follows the CRISP-DM process.',
-              'Compared forecasting methods from statistics, machine learning and deep learning (ARIMA, SARIMA, XGBoost, LSTM), including products with intermittent demand, based on a systematic literature review (PRISMA).',
-              'Prototyped it in Power BI and Streamlit and delivered the final version in Streamlit for warehouse and purchasing staff.'
-            ]
-          },
-          {
-            role: 'LLM sentiment analysis', place: 'A comparison of two language models, with Python and machine learning', when: 'April 2026',
-            month: '2026-04', record: 'sentiment',
-            list: ['Fine-tuned and benchmarked a BERT model against a Gemma model for sentiment classification, running the full pipeline on my own computer.']
-          },
-          {
-            role: 'Fraud detection dashboard', place: 'Coursework, with Power BI, Excel and SQL', when: 'November 2025',
-            month: '2025-11', record: 'dashboards',
-            list: ['Designed an interactive Power BI dashboard that brings out patterns in transaction data.']
-          }
-        ]
-      },
-      {
-        heading: 'Education',
-        groove: 1,
-        jobs: [
-          {
-            role: 'MSc Business Analytics', place: 'Dublin City University, Ireland', when: 'September 2025 to September 2026',
-            from: '2025-09', to: '2026-09', mark: 'MSc',
-            list: ['Upper second-class honours (2.1), equivalent to a German grade of 1.2.', 'Core work in SQL, Python, Power BI, Quarto and machine learning.']
-          },
-          {
-            role: 'BA International Business', place: 'Karlshochschule International University, Karlsruhe, Germany', when: 'October 2018 to June 2024',
-            from: '2018-10', to: '2024-06', record: 'thesis', colour: '#f1dcba',
-            list: [
-              'Intercultural management, with a semester at Youngsan University in South Korea.',
-              'German grade 2.3, equivalent to a 2.1 honours degree.',
-              'Thesis: “The impact of the Covid-19 pandemic on the consumer behaviour of online shopping in Germany”.'
-            ]
-          },
-          {
-            role: 'International Baccalaureate Diploma', place: 'Busan International Foreign School, South Korea', when: '2011 to 2018', mark: 'IB',
-            list: ['Higher level: chemistry, physics and Korean. Standard level: English, mathematics and psychology.']
-          }
-        ]
-      },
-      {
         heading: 'Skills, and where I used them',
         text: 'Each small record is a job or a project. Click one to read more.',
         skills: [
-          ['Power BI', ['te', 'agvance', 'dashboards']],
           ['Python', ['agvance', 'sentiment']],
           ['SQL', ['dashboards']],
+          ['Power BI', ['te', 'agvance', 'dashboards']],
           ['Excel', ['te', 'dashboards']],
           ['PyTorch', ['sentiment']],
           ['Streamlit', ['agvance']],
