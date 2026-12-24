@@ -47,7 +47,7 @@ Copy this into the list in `js/records.js` and change it. Only `id`, `title`, `a
   vinyl: '#5b6f3a',
   label: '#fbe7c8',
   mark: 'NP',
-  tune: { name: 'Fine-Tuned', file: 'music/sentiment.mp3' },
+  tune: { name: 'Cool Vibes', file: 'music/cool-vibes.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
   intro: 'One sentence about it.',
   cover: { bars: [3, 5, 9, 12] },
   facts: { 'When': '2027', 'Tools': 'Python, SQL' },
@@ -111,6 +111,6 @@ Save the new version as `cv/Woo-Sung-Hollenhorst-CV.pdf`. Take out the address, 
 
 ## Credits
 
-**Music:** “Vincent in Paris” by Justin Allan Arnold ([ifnessfreemusic.com](https://www.ifnessfreemusic.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the silence at both ends trimmed and made slightly quieter. “Worried and Lonesome Blues” played by James P. Johnson, recorded on 28 June 1923, public domain ([Internet Archive](https://archive.org/details/JV-615-1923-QmbyUrWRnD1rYD3Tmzh2rG4pQU5vgvi2MqtubTsAhfSsyu.mp3)). The other eight tunes were composed for this site and are played on free sampled instruments: Salamander Grand Piano by Alexander Holm (CC BY 3.0), jRhodes3d by jlearman (CC BY), Swirly Drums, Meatbass and Emilyguitar by Karoryfer Samples (CC0), and GeneralUser GS by S. Christian Collins.
+**Music:** “Night in Venice”, “Backbay Lounge”, “Apero Hour”, “Cool Vibes”, “Hep Cats”, “Deuces”, “Lobby Time” and “George Street Shuffle” by Kevin MacLeod ([incompetech.com](https://incompetech.com)) and “Vincent in Paris” by Justin Allan Arnold ([ifnessfreemusic.com](https://www.ifnessfreemusic.com)), all licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). “Worried and Lonesome Blues” played by James P. Johnson, recorded on 28 June 1923, public domain ([Internet Archive](https://archive.org/details/JV-615-1923-QmbyUrWRnD1rYD3Tmzh2rG4pQU5vgvi2MqtubTsAhfSsyu.mp3)). The volume of all tunes is matched, and the silence at both ends is trimmed.
 
 **Everything else:** Fonts: Righteous, Libre Franklin and a few letters of Gugi, all under the SIL Open Font License (see `fonts/OFL.txt`). Country outlines: Natural Earth, public domain. Flags: country-flag-icons, MIT licence (see `js/flags.js`).

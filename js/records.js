@@ -97,7 +97,7 @@ window.RECORDS = [
     vinyl: '#f6ecdb',
     label: '#c83f27',
     mark: 'REC',
-    tune: { name: 'Take One', file: 'music/now.mp3' },
+    tune: { name: 'Night in Venice', file: 'music/night-in-venice.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'My new job, and what I’m building in my free time.',
     cover: { wave: [13, 33, 53, 51, 55, 63, 75, 73, 88, 67, 81, 69, 75, 72, 80, 75, 86, 76, 82, 72, 80, 70, 87, 73, 92, 71, 91, 86, 82, 86, 86, 92, 100, 83, 96, 87, 100, 71, 71, 22] },
     facts: { 'Last updated': 'December 2026' },
@@ -115,7 +115,7 @@ window.RECORDS = [
     vinyl: '#211c1a',
     label: '#eeb031',
     mark: 'CV',
-    tune: { name: 'Straight, No Filler', file: 'music/cv.mp3' },
+    tune: { name: 'Backbay Lounge', file: 'music/backbay-lounge.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     heading: 'Curriculum vinyl',
     intro: 'Business analytics graduate with experience in business intelligence, sales and project management.',
     cover: { career: true },
@@ -243,7 +243,7 @@ window.RECORDS = [
     vinyl: '#2d6a49',
     label: '#f5d38f',
     mark: '500',
-    tune: { name: 'Reorder Point Blues', file: 'music/agvance.mp3' },
+    tune: { name: 'Apero Hour', file: 'music/apero-hour.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'Demand forecasting and stock planning for Agvance and Animal Farmacy.',
     cover: { squares: 500 },
     facts: {
@@ -275,7 +275,7 @@ window.RECORDS = [
     vinyl: ['#2c4c9c', '#f2d9d0'],
     label: '#fff6ea',
     mark: '80%',
-    tune: { name: 'Fine-Tuned', file: 'music/sentiment.mp3' },
+    tune: { name: 'Cool Vibes', file: 'music/cool-vibes.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'Can a small, fine-tuned model read financial news better than a larger general one?',
     cover: { arcs: [80, 74.8, 68.3] },
     facts: {
@@ -316,7 +316,7 @@ window.RECORDS = [
     vinyl: '#e9ab25',
     label: '#4a2a1a',
     mark: 'BI',
-    tune: { name: 'Drill-Down Bossa', file: 'music/dashboards.mp3' },
+    tune: { name: 'Hep Cats', file: 'music/hep-cats.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'Interactive reports on sales and fraud, built in Power BI.',
     cover: { bars: [4794.35, 3722.62, 3250.13, 2936.60, 2052.75] },
     facts: {
@@ -346,7 +346,7 @@ window.RECORDS = [
     vinyl: '#df6f1f',
     label: '#fff1dc',
     mark: 'TE',
-    tune: { name: 'The Connector', file: 'music/te.mp3' },
+    tune: { name: 'Deuces', file: 'music/deuces.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'A year in project management and business intelligence in Bensheim.',
     cover: { pins: [6, 6] },
     facts: {
@@ -385,7 +385,7 @@ window.RECORDS = [
     vinyl: '#1a7b78',
     label: '#ffe3b8',
     mark: 'LS',
-    tune: { name: 'Dark Fibre', file: 'music/ls-cable.mp3' },
+    tune: { name: 'Lobby Time', file: 'music/lobby-time.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'Selling fibre-optic cable to Germany, Austria and Switzerland.',
     cover: { fibres: 3 },
     facts: {
@@ -455,7 +455,7 @@ window.RECORDS = [
     vinyl: '#3f97cf',
     label: '#fdf3e2',
     mark: '33',
-    tune: { name: 'Winter Tyres', file: 'music/swapfiets.mp3' },
+    tune: { name: 'George Street Shuffle', file: 'music/george-street-shuffle.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'A plan to win bike subscribers in Karlsruhe during the cold months.',
     cover: { rings: 33 },
     facts: {
