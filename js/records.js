@@ -25,6 +25,7 @@
    intro    the line below it
    cover    the picture on the sleeve, drawn from your numbers. Choose one:
               { photo: 'images/file.jpg', alt: 'what it shows' }
+              { words: ['Hello', 'Hallo'] }       words written in circles
               { squares: 500 }                    one square per thing
               { dots: 145, light: 118 }           dots, some of them lit
               { rings: 33 }                       one ring per thing
@@ -68,9 +69,8 @@ window.RECORDS = [
     tune: { name: 'Vincent in Paris', file: 'music/vincent-in-paris.mp3', by: 'Justin Allan Arnold', url: 'https://www.ifnessfreemusic.com', licence: 'CC BY 4.0' },
     heading: 'Hello, I’m Woo-Sung',
     intro: 'Business analytics graduate with a background in sales and project management.',
-    cover: { photo: 'images/woo-sung.jpg', alt: 'Woo-Sung in a yellow jumper at a wooden table' },
+    cover: { words: ['Hello', '안녕하세요', 'Hallo'] },
     notes: [
-      { greeting: 'Hallo. 안녕하세요. Hello.' },
       { text: 'I’m German-Korean and grew up between the two countries. I’ve studied in South Korea, Germany and Ireland, and worked in Germany and Poland.' },
       { text: 'My first jobs were in project management, business intelligence and B2B sales. They taught me how to turn complex ideas into action, and that’s still what I want from a forecast or a dashboard: it should help someone decide.' },
       {

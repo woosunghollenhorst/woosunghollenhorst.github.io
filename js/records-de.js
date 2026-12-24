@@ -12,9 +12,7 @@ window.GERMAN = {
     about: 'Wer ich bin',
     heading: 'Hallo, ich bin Woo-Sung',
     intro: 'Master in Business Analytics, mit Erfahrung in Vertrieb und Projektmanagement.',
-    cover: { alt: 'Woo-Sung in einem gelben Pullover an einem Holztisch' },
     notes: [
-      { greeting: 'Hallo. 안녕하세요. Hello.' },
       { text: 'Ich bin Deutsch-Koreaner und in beiden Ländern aufgewachsen. Studiert habe ich in Südkorea, Deutschland und Irland, gearbeitet in Deutschland und Polen.' },
       { text: 'Angefangen habe ich im Projektmanagement, in der Business Intelligence und im B2B-Vertrieb. Dort habe ich gelernt, aus komplexen Ideen konkrete Schritte zu machen. Das erwarte ich bis heute von einer Prognose oder einem Dashboard: Am Ende soll jemand besser entscheiden können.' },
       {

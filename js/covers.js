@@ -123,6 +123,16 @@
       }).join('');
     },
 
+    words(list, c, a, b, W, H) {                      // written round and round, like the grooves of a record
+      const x = W / 2, y = H / 2, k = Math.min(W, H) / 300, step = 104 / list.length, size = step * .74;
+      return `<g transform="translate(${n(x)} ${n(y)}) scale(${k.toFixed(3)})" fill="${a}">` + list.map((w, i) => {
+        const r = 40 + i * step, wide = [...w].reduce((t, l) => t + (l > '\u1100' ? 1.02 : .57), 0) * size + 13;
+        const times = Math.max(1, Math.floor(2 * Math.PI * r / wide));
+        return `<g transform="rotate(${i * 50 - 60})"><path id="groove-${i}" fill="none" d="M0 ${n(r)}a${n(r)} ${n(r)} 0 1 1 .01 0"/>` +
+          Array.from({ length: times }, (_, t) => `<text font-size="${n(size)}" text-anchor="middle"><textPath href="#groove-${i}" startOffset="${n((t + .5) / times * 100)}%">${w}</textPath></text>`).join('') + '</g>';
+      }).join('') + `<circle r="28" /><circle r="4" fill="var(--bg)"/></g>`;
+    },
+
     grooves(_, c, a, b, W, H) {
       const x = n(W / 2), y = n(H / 2);
       let s = '';
