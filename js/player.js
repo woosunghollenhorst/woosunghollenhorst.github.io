@@ -290,10 +290,11 @@
   /* ------------------------------------------------------------- sound */
   const audio = new Audio();
   audio.preload = 'none';
-  let volume = 70, muted = false, silent = true;      // silent: the needle is still in the air
-  try { volume = +(localStorage.getItem('records-volume') ?? 70); } catch (e) { /* private window */ }
   audio.volume = .5;
   if (audio.volume !== .5) room.classList.add('no-volume');   // iPhones only allow their own volume buttons
+  const START = getComputedStyle(fader).display === 'none' ? 50 : 20;   // how loud a first visit is, 0 to 100. Phones have no slider to turn 20 up
+  let volume = START, muted = false, silent = true;   // silent: the needle is still in the air
+  try { volume = +(localStorage.getItem('records-volume') ?? START); } catch (e) { /* private window */ }
 
   function applySound() {
     audio.muted = muted || silent;
@@ -301,7 +302,7 @@
     mute.setAttribute('aria-pressed', muted || volume === 0);
     fader.value = muted ? 0 : volume;
   }
-  function setMuted(on) { muted = on; if (!on && volume === 0) volume = 70; applySound(); }
+  function setMuted(on) { muted = on; if (!on && volume === 0) volume = START; applySound(); }
   function bless() {                                  // browsers only allow sound that starts with a click or tap
     if (audio.src) return;
     audio.src = RECORDS[0].tune.file;
@@ -492,7 +493,7 @@
     const rec = current && find(current);
     const text = !rec ? word(coarse.matches ? 'dragTouch' : 'drag')
       : broken === current ? esc(word('noMusic'))
-      : `<b${rec.tune.name.length > 20 ? ' class="long"' : ''}>${esc(rec.tune.name)}</b><span>${playing ? esc(rec.title) : word('pressPlay')}</span>`;
+      : `<b${rec.tune.name.length > 20 ? ' class="long"' : ''}>${esc(rec.tune.name)}</b><span>${playing ? esc(rec.tune.by || rec.title) : word('pressPlay')}</span>`;
     if (now.dataset.text !== text) { now.dataset.text = text; now.innerHTML = text; }          // screen readers hear every change only once
   }
   say();
@@ -546,7 +547,8 @@
 
   function credit(t) {                                // who plays the music, and the licence if it has one
     if (!t.by) return '';
-    return `<p class="music">${word('music', esc(t.name))} ${t.url ? link({ text: t.by, url: t.url }) : esc(t.by)}${t.year ? word('recorded', t.year) : ''}${t.licence ? ` (${link({ text: t.licence, url: t.terms })})` : ''}</p>`;
+    const cc = /^CC (BY[A-Z-]*) (\d\.\d)$/.exec(t.licence || ''), terms = cc && `https://creativecommons.org/licenses/${cc[1].toLowerCase()}/${cc[2]}/`;
+    return `<p class="music">${word('music', esc(t.name))} ${t.url ? link({ text: t.by, url: t.url }) : esc(t.by)}${t.year ? word('recorded', t.year) : ''}${terms ? ` (${link({ text: t.licence, url: terms })})` : ''}</p>`;
   }
 
   function fill(rec, still) {

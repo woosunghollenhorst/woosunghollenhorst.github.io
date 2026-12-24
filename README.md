@@ -74,7 +74,7 @@ Any record works the same way with its `id`. Without `?lang=`, German browsers s
 
 ## Change the music
 
-Put the `.mp3` in the `music` folder and change `tune` for that record in `js/records.js`. With `by`, the sleeve names the musician at the end, which licences like CC BY ask for. `year`, `url`, `licence` and `terms` are optional.
+Put the `.mp3` in the `music` folder and change `tune` for that record in `js/records.js`. With `by`, the player shows the musician under the tune and the sleeve names them at the end, which licences like CC BY ask for. `year`, `url` and `licence` are optional.
 
 ```js
 tune: { name: 'Worried and Lonesome Blues', file: 'music/worried-and-lonesome-blues.mp3', by: 'James P. Johnson', year: 1923 },

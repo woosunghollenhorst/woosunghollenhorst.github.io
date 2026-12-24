@@ -17,9 +17,10 @@
    mark     one short word or number for the middle of the label
    tune     name and file of the music. Any .mp3 in the music folder works.
             Leave it out and the record borrows one of the others.
-            With by (who plays it), the sleeve gets a line about the music.
+            With by, the musician stands under the tune and at the end of
+            the sleeve.
             It can also say when it was recorded (year), link to the
-            musician (url) and name the licence (licence, terms).
+            musician (url) and name a licence such as 'CC BY 4.0'.
    heading  big title on the sleeve (leave out to reuse the title)
    intro    the line below it
    cover    the picture on the sleeve, drawn from your numbers. Choose one:
@@ -64,11 +65,7 @@ window.RECORDS = [
     vinyl: '#c83f27',
     label: '#fbe7c8',
     mark: 'Hi',
-    tune: {
-      name: 'Vincent in Paris', file: 'music/vincent-in-paris.mp3',
-      by: 'Justin Allan Arnold', url: 'https://www.ifnessfreemusic.com',
-      licence: 'CC BY 4.0', terms: 'https://creativecommons.org/licenses/by/4.0/'
-    },
+    tune: { name: 'Vincent in Paris', file: 'music/vincent-in-paris.mp3', by: 'Justin Allan Arnold', url: 'https://www.ifnessfreemusic.com', licence: 'CC BY 4.0' },
     heading: 'Hello, I’m Woo-Sung',
     intro: 'Business analytics graduate with a background in sales and project management.',
     cover: { photo: 'images/woo-sung.jpg', alt: 'Woo-Sung in a yellow jumper at a wooden table' },

@@ -447,7 +447,7 @@ svg, img { display: block; max-width: 100%; }
   .player { width: min(97cqw, calc(100cqh - 74px)); margin-top: auto; }
   .power { width: 48px; } .volume input { display: none; } .now-text { line-height: 1.25; }
   .now-actions button { min-height: 26px; }
-  .now-text b.long + span { display: none; }
+  .now-text b.long { font-size: .92em; line-height: 1; padding: 0; } .now-text b.long + span { line-height: 1.15; }
   .wall { padding: 10px 14px 6px; } .wall-head { margin-bottom: 2px; } .wall-name { font-size: 18px; }
   .wall-links, .wall-links span { font-size: 14px; gap: 0 14px; } .wall-links a, .wall-links .lang { min-height: 30px; }
   .rec { font-size: calc(13px * var(--text, 1)); } .hang { margin-bottom: 4px; } .rec-about { display: none; }
