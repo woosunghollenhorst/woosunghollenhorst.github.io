@@ -218,10 +218,6 @@ window.GERMAN = {
           'Beispiele halfen Gemma hier nicht. Die Genauigkeit sank.'
         ]
       }
-    ],
-    links: [
-      { text: 'Ganzen Bericht lesen (Englisch)', url: 'https://woosunghollenhorst.github.io/my-portfolio/projects/list/project1.html' },
-      { text: 'Notebook öffnen', url: 'https://github.com/woosunghollenhorst/my-portfolio/blob/master/notebooks/sentiment-analysis.ipynb' }
     ]
   },
 
@@ -243,9 +239,6 @@ window.GERMAN = {
         ]
       },
       { heading: 'Betrugserkennung', text: 'Eine Studienarbeit vom November 2025: ein interaktives Dashboard, das Muster in Transaktionsdaten sichtbar macht, gebaut mit Power BI, Excel und SQL.' }
-    ],
-    links: [
-      { text: 'Alle fünf Seiten ansehen (Englisch)', url: 'https://woosunghollenhorst.github.io/my-portfolio/projects/list/project2.html' }
     ]
   },
 
@@ -334,9 +327,6 @@ window.GERMAN = {
         ]
       },
       { heading: 'Was ich anders machen würde', text: 'Die Befragten waren eher jung. Das begrenzt, was die Umfrage über ältere Menschen aussagt. Beim nächsten Mal würde ich eine breitere Mischung erreichen und mehr Interviews führen.' }
-    ],
-    links: [
-      { text: 'Bachelorarbeit lesen (PDF, Englisch)', url: 'https://woosunghollenhorst.github.io/my-portfolio/files/thesis.pdf' }
     ]
   },
 

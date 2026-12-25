@@ -301,10 +301,6 @@ window.RECORDS = [
           'Giving Gemma examples did not help here. Its accuracy went down.'
         ]
       }
-    ],
-    links: [
-      { text: 'Read the full write-up', url: 'https://woosunghollenhorst.github.io/my-portfolio/projects/list/project1.html' },
-      { text: 'Open the notebook', url: 'https://github.com/woosunghollenhorst/my-portfolio/blob/master/notebooks/sentiment-analysis.ipynb' }
     ]
   },
 
@@ -332,9 +328,6 @@ window.RECORDS = [
         ]
       },
       { heading: 'Fraud detection', text: 'A coursework project from November 2025: an interactive dashboard that brings out patterns in transaction data, built with Power BI, Excel and SQL.' }
-    ],
-    links: [
-      { text: 'See all five pages', url: 'https://woosunghollenhorst.github.io/my-portfolio/projects/list/project2.html' }
     ]
   },
 
@@ -441,9 +434,6 @@ window.RECORDS = [
         ]
       },
       { heading: 'What I would change', text: 'The sample leaned young, which limits what it says about older shoppers. Next time I would reach a wider mix of people and do more interviews.' }
-    ],
-    links: [
-      { text: 'Read the thesis (PDF)', url: 'https://woosunghollenhorst.github.io/my-portfolio/files/thesis.pdf' }
     ]
   },
 

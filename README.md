@@ -8,8 +8,6 @@ It is a plain website with no build step. Open `index.html` in a browser and it 
 
 GitHub Pages shows the `main` branch of this repository at [woosunghollenhorst.github.io](https://woosunghollenhorst.github.io). Every change that is committed here appears on the site by itself, usually within a few minutes. The setting is under **Settings**, **Pages**: deploy from a branch, `main`, `/ (root)`.
 
-The older `my-portfolio` repository has to stay online too. The thesis and the project write-ups are linked from there.
-
 ## Change something later
 
 You can do all of this on github.com, also on a phone. Open the file in your repository, press the pencil, change the text and press **Commit changes**. The site updates by itself a few minutes later.
