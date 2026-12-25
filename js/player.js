@@ -115,8 +115,8 @@
       b.setAttribute('aria-label', `${word('playThis', rec.title)}${rec.about ? ', ' + rec.about : ''}`);
     });
     $('wall-name').textContent = OWNER.name;
-    $('wall-name').title = word('close');
-    $('wall-name').setAttribute('aria-label', `${OWNER.name}. ${word('close')}`);
+    $('shut').title = word('close');
+    $('shut').setAttribute('aria-label', `${OWNER.name}. ${word('close')}`);
     $('wall-links').innerHTML = [[word('email'), 'mailto:' + OWNER.email], ['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]]
       .map(([t, u]) => `<a href="${esc(u)}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`).join('');
   }
@@ -273,7 +273,7 @@
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* not allowed in some previews */ }
     document.title = OWNER.name;
   }
-  $('wall-name').addEventListener('click', e => {     // but not with the second half of a double click on "Back to the records"
+  $('shut').addEventListener('click', e => {          // but not with the second half of a double click on "Back to the records"
     e.stopPropagation();
     if (e.detail < 2 && performance.now() - shut > 500) close();
   });
