@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------
    THE ROOM
-   The world map, the lamp, and two small surprises: the painting
-   tilts, and the plants rustle and drop a leaf.
+   The world map, the lamp, the telephone, and two small surprises:
+   the painting tilts, and the plants rustle and drop a leaf.
    The list of places is in js/places.js.
    ------------------------------------------------------------------ */
 
@@ -155,6 +155,33 @@
   try { lit = !!sessionStorage.getItem('records-evening'); } catch (e) { /* private window */ }
   evening(lit);
   lamps.forEach(l => l.addEventListener('click', e => { e.stopPropagation(); evening(!root.classList.contains('evening')); }));
+
+  /* --------------------------------------------------------- the telephone */
+  const phone = $('phone'), reach = $('reach');         // the card with the three links; js/player.js writes them, js/records.js holds the addresses
+  function hangUp(back) {
+    if (reach.hidden) return;
+    reach.hidden = true;
+    phone.setAttribute('aria-expanded', false);
+    if (back) phone.focus({ preventScroll: true });
+  }
+  phone.addEventListener('click', e => {
+    e.stopPropagation();
+    if (!reach.hidden) return hangUp();
+    reach.hidden = false;
+    phone.setAttribute('aria-expanded', true);
+    const p = phone.getBoundingClientRect(), w = reach.offsetWidth, middle = p.left + p.width * .43;
+    const left = Math.max(10, Math.min(innerWidth - w - 10, middle - w * .42));
+    reach.style.left = left + 'px';
+    reach.style.bottom = Math.min(innerHeight - reach.offsetHeight - 8, innerHeight - p.top + 13) + 'px';
+    reach.style.setProperty('--at', (middle - left).toFixed(1) + 'px');
+  });
+  addEventListener('click', e => {                    // a click beside the card puts the receiver down, but doesn't open the box
+    if (reach.hidden || reach.contains(e.target) || phone.contains(e.target)) return;
+    hangUp();
+    if (!e.target.closest('button, a, .painting, .plant')) e.stopPropagation();
+  }, true);
+  addEventListener('keydown', e => { if (e.key === 'Escape') hangUp(true); });
+  for (const t of ['resize', 'hashchange']) addEventListener(t, () => hangUp());
 
   /* ---------------------------------------------------------- the painting */
   const painting = $('painting'), hangs = [-7, 4, 0];

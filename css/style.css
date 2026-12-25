@@ -100,6 +100,18 @@ svg, img { display: block; max-width: 100%; }
 .stem { fill: #cfa35b; } .stem-side { fill: #b4883f; }
 .shade { fill: #fdf1da; transition: fill .4s; } .shade-side { fill: #ecd6b3; transition: fill .4s; }
 .evening .shade { fill: #fff0c4; } .evening .shade-side { fill: #ffdd97; }
+/* the telephone, and the card it shows */
+.scene { --phone: calc(var(--lamp) * 1.62); }
+.phone { width: var(--phone); left: calc(var(--lamp-x) - var(--lamp) * 1.82 - var(--phone) / 2); bottom: calc(var(--box-foot) - 9px); }
+.phone svg { position: relative; width: 100%; height: auto; overflow: visible; }
+.receiver { transform-box: fill-box; transform-origin: 50% 50%; transform: translateY(6px); transition: transform .32s cubic-bezier(.3, 1.6, .5, 1); }
+@media (hover: hover) { .phone:hover .receiver { transform: translateY(2px) rotate(-2.5deg); } }
+.phone[aria-expanded="true"] .receiver { transform: translateY(-12px) rotate(-9deg); }
+.reach { position: absolute; z-index: 25; font-size: clamp(17px, .42vw + 11px, 21px); min-width: 8.8em; padding: 7px 0; border-radius: 7px; background: var(--page); color: var(--page-ink); box-shadow: 8px 10px 0 rgba(90, 40, 12, .18); cursor: default; transform-origin: var(--at, 40%) calc(100% + 13px); animation: speak .24s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes speak { from { opacity: 0; transform: scale(.8); } }
+.reach::after { content: ""; position: absolute; top: calc(100% - 1px); left: var(--at, 40%); width: 20px; height: 13px; margin-left: -10px; background: inherit; clip-path: polygon(0 0, 100% 0, 30% 100%); }
+.reach a { display: flex; align-items: center; min-height: 44px; padding: 0 20px; font-weight: 500; text-decoration-thickness: 1.5px; text-underline-offset: 5px; } .reach a:hover { text-decoration-thickness: 3px; } .reach a:focus-visible { outline-offset: -4px; }
+
 /* the small lamp and the flag record: one pair, in the same place on the wall and on an open record */
 .wall > .tools, .stay > .tools { position: absolute; z-index: 2; top: 0; right: var(--edge); height: var(--bar); display: flex; align-items: center; gap: 4px; }
 .lamp-small { display: none; flex: none; width: 44px; height: 44px; align-items: center; justify-content: center; }
@@ -448,6 +460,11 @@ svg, img { display: block; max-width: 100%; }
   .painting { --w: min((100% - 2 * var(--box-x)) * .27, 18vh); left: auto; right: var(--box-x); top: calc(var(--box-top) + 10%); }
   .plant-one { --tall: .47; left: calc(100% - var(--box-x) - 30px); }
   .plant-two { display: none; }
+  /* the box fills the sideboard here, so the telephone has a compartment in it */
+  .scene { --phone: clamp(112px, 30vw, 230px); }
+  .phone { left: calc(50% - var(--phone) / 2); bottom: auto; top: calc(100% - var(--box-foot) + clamp(38px, 7.4vh, 96px)); transition: opacity .5s .6s, visibility 0s .6s; }
+  .phone::before { content: ""; position: absolute; inset: -12% -17% -7.5%; border-radius: 6px; background: linear-gradient(#7b4728 0 12%, transparent 12%), linear-gradient(to top, #b57649 0 9%, transparent 9%), #955a36; box-shadow: 0 0 0 4px #a9683f; }
+  .room:not(.is-closed) .phone { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
   .scene { --lamp: clamp(74px, 13vw, 130px); --lamp-x: calc(var(--box-x) - var(--lamp) * .34); }
   .dusk { background: radial-gradient(circle at calc(34.375% + var(--box-x) - var(--lamp) * .34) calc(68.75% - var(--box-foot) - var(--lamp) * 1.3), rgba(62, 26, 22, 0) 0, rgba(56, 24, 24, .32) calc(var(--lamp) * 2.6), rgba(42, 19, 23, .67) calc(var(--lamp) * 7.5), rgba(33, 15, 21, .73) calc(var(--lamp) * 13)); }
   .atlas { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-width: 7px; }

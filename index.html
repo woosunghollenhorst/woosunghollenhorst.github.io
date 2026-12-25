@@ -122,7 +122,21 @@
     </svg>
   </button>
 
+  <!-- The telephone: press it to see how to reach me -->
+  <button class="phone" id="the-phone" type="button" aria-expanded="false" aria-controls="the-reach" aria-label="Telephone: email, LinkedIn and GitHub" data-name="phone">
+    <svg viewBox="6 -9 158 119" aria-hidden="true">
+      <path fill="none" stroke="#7d2416" stroke-width="3.4" stroke-linecap="round" d="M122 88c20 2 22 18 40 18"/>
+      <path fill="#cf4a30" d="M28 104h94q10 0 7-10L112 53q-2-7-10-7H48q-8 0-10 7L21 94q-3 10 7 10z"/><path fill="#b83a24" d="M75 46h27q8 0 10 7l17 41q3 10-7 10H75z"/><rect fill="#7d2416" x="25" y="103" width="100" height="6" rx="2.5"/>
+      <circle fill="#fbead2" cx="75" cy="77" r="22.5"/><circle fill="none" stroke="#a83321" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 8.28" cx="75" cy="77" r="14.5"/><circle fill="#cf4a30" cx="75" cy="77" r="7"/>
+      <path fill="#8f2c1a" d="M42 36h13v12H42zM95 36h13v12H95z"/>
+      <g class="receiver"><path fill="#cf4a30" d="M12 42q-7-25 14-27h98q21 2 14 27l-1 3h-27l-3-11q-1-4-6-4H49q-5 0-6 4l-3 11H13z"/><path fill="#b83a24" d="M75 15h49q21 2 14 27l-1 3h-27l-3-11q-1-4-6-4H75z"/></g>
+    </svg>
+  </button>
+
   </div>
+
+  <!-- What the telephone shows, see js/room.js -->
+  <nav class="reach" id="the-reach" aria-label="Contact" data-name="contact" hidden></nav>
 
   <!-- Records in the air, between the wall and the player -->
   <div class="air" id="the-air" aria-hidden="true"></div>

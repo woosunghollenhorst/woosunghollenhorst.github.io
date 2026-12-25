@@ -19,7 +19,7 @@
       read: 'Read about it', putBack: 'Put it back', back: 'Back to the records', next: 'Next record', on: 'On the player', more: 'More about it', turn: 'One turn is {} years',
       music: 'Music: “{}” by', recorded: ', recorded in {}',
       play: 'Play the music', pause: 'Pause the music', playThis: 'Play {}',
-      volume: 'Volume', mute: 'Mute', lamp: 'Lamp', backShort: 'Records',
+      volume: 'Volume', mute: 'Mute', lamp: 'Lamp', phone: 'Telephone: email, LinkedIn and GitHub', backShort: 'Records',
       map: 'World map of the places I’ve been, opens large', mapTitle: 'Where I’ve been', mapClose: 'Close the map',
       mapCount: '{} places so far.', mapRead: 'Point at one to read about it.', mapReadTouch: 'Tap one to read about it.',
       /* the guessing game on BERT vs Gemma */
@@ -40,7 +40,7 @@
       read: 'Lesen', putBack: 'Zurückhängen', back: 'Zurück zu den Platten', next: 'Nächste Platte', on: 'Aufgelegt', more: 'Mehr dazu', turn: 'Eine Umdrehung sind {} Jahre',
       music: 'Musik: „{}“ von', recorded: ', aufgenommen {}',
       play: 'Musik abspielen', pause: 'Musik anhalten', playThis: '{} abspielen',
-      volume: 'Lautstärke', mute: 'Ton aus', lamp: 'Lampe', backShort: 'Platten',
+      volume: 'Lautstärke', mute: 'Ton aus', lamp: 'Lampe', phone: 'Telefon: E-Mail, LinkedIn und GitHub', backShort: 'Platten',
       map: 'Weltkarte mit den Orten, an denen ich war, öffnet sich groß', mapTitle: 'Wo ich schon war', mapClose: 'Karte schließen',
       mapCount: 'Bisher {} Orte.', mapRead: 'Zum Lesen auf einen zeigen.', mapReadTouch: 'Zum Lesen einen antippen.',
       game: 'Gute oder schlechte Nachricht?', positive: 'Positiv', neutral: 'Neutral', negative: 'Negativ',

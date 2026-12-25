@@ -115,7 +115,7 @@ Save the new version as `cv/Woo-Sung-Hollenhorst-CV.pdf`. Take out the address, 
 | `js/career.js` | The big record on the CV, drawn from its dates |
 | `js/duel.js` | The guessing game on “BERT vs Gemma” |
 | `js/player.js` | How the box, player and records behave |
-| `js/room.js` | The map, the lamp, the painting and the plants |
+| `js/room.js` | The map, the lamp, the telephone, the painting and the plants |
 | `js/world.js`, `js/flags.js` | The outlines of the countries and their flags |
 | `css/style.css` | How it looks |
 | `images`, `music`, `fonts`, `cv` | The files the site uses |

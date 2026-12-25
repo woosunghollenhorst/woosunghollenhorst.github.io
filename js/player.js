@@ -117,7 +117,7 @@
     $('wall-name').textContent = OWNER.name;
     $('shut').title = word('close');
     $('shut').setAttribute('aria-label', `${OWNER.name}. ${word('close')}`);
-    $('wall-links').innerHTML = [[word('email'), 'mailto:' + OWNER.email], ['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]]
+    $('wall-links').innerHTML = $('reach').innerHTML = [[word('email'), 'mailto:' + OWNER.email], ['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]]
       .map(([t, u]) => `<a href="${esc(u)}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`).join('');
   }
   names();
@@ -241,7 +241,7 @@
   }
   function settle() {
     room.classList.add('is-flat');
-    deck.inert = false; $('map').inert = true;      // the map now hangs behind the box, the lamp still peeks out
+    deck.inert = false; $('map').inert = $('phone').inert = true;      // these are now behind the box, only the lamp still peeks out
     wall.inert = room.classList.contains('notes-open');
     hang();
     if (!current) button(RECORDS[0].id).focus({ preventScroll: true });
@@ -251,7 +251,7 @@
     closeSleeve();
     if (playing) pause();
     clearTimeout(moving);
-    deck.inert = wall.inert = true; $('map').inert = false;
+    deck.inert = wall.inert = true; $('map').inert = $('phone').inert = false;
     scene.style.transition = '';
     stepBack();
     room.classList.remove('is-flat');
