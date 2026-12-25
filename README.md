@@ -33,6 +33,8 @@ Canada: Toronto and the lakes. | Toronto und die Seen.
 
 **Any other text:** English is in `js/records.js`, German in `js/records-de.js`. A text that is missing in German is shown in English.
 
+**The language switch:** the small flag record is drawn in `js/language.js`, under `SIDES`. `middle` is the colour behind the letters.
+
 ## Add a record
 
 Copy this into the list in `js/records.js` and change it. Only `id`, `title`, `about`, `vinyl` and `label` are required. The top of the file explains each field.
@@ -98,7 +100,7 @@ Save the new version as `cv/Woo-Sung-Hollenhorst-CV.pdf`. Take out the address, 
 | `js/places.js` | The places on the map |
 | `js/records.js` | The English texts, colours and tunes |
 | `js/records-de.js` | The German texts |
-| `js/language.js` | The words on the buttons in both languages |
+| `js/language.js` | The words on the buttons in both languages, and the flag record that switches between them |
 | `js/covers.js` | The sleeve pictures, drawn from numbers |
 | `js/career.js` | The big record on the CV, drawn from its dates |
 | `js/player.js` | How the box, player and records behave |

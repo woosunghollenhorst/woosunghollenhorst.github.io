@@ -9,7 +9,7 @@
 
   const WORDS = {
     en: {
-      other: 'Deutsch', toOther: 'Auf Deutsch lesen',
+      toOther: 'Auf Deutsch lesen',
       page: 'Woo-Sung Hollenhorst, portfolio',
       open: 'Open the portfolio of Woo-Sung Hollenhorst',
       close: 'Close the box',
@@ -24,7 +24,7 @@
       mapCount: '{} places so far.', mapRead: 'Point at one to read about it.', mapReadTouch: 'Tap one to read about it.'
     },
     de: {
-      other: 'English', toOther: 'Read in English',
+      toOther: 'Read in English',
       page: 'Woo-Sung Hollenhorst, Portfolio',
       open: 'Das Portfolio von Woo-Sung Hollenhorst öffnen',
       close: 'Den Koffer schließen',
@@ -44,6 +44,21 @@
   let lang = new URLSearchParams(location.search).get('lang');
   if (!WORDS[lang]) { try { lang = localStorage.getItem('records-lang'); } catch (e) { /* private window */ } }
   if (!WORDS[lang]) lang = /^de/i.test(navigator.language || '') ? 'de' : 'en';
+
+  /* the small record that switches the language, with a flag on each side.
+     It shows the language you get when you press it, and turns over (css/style.css, .lang) */
+  const SIDES = {
+    de: { letters: 'DE', middle: '#1f1a17', flag: '<path fill="#cf2a1d" d="M0 0h44v44H0z"/><path fill="#1f1a17" d="M0 0h44v14.6H0z"/><path fill="#f6bd27" d="M0 29.4h44V44H0z"/>' },
+    en: { letters: 'EN', middle: '#1b3273', flag: '<path fill="#234390" d="M0 0h44v44H0z"/><g stroke="#fbf4e8"><path stroke-width="7.6" d="M0 0l44 44M44 0L0 44"/></g><g stroke="#cf2a1d"><path stroke-width="2.6" d="M0 0l44 44M44 0L0 44"/></g><path stroke="#fbf4e8" stroke-width="13" d="M22 0v44M0 22h44"/><path stroke="#cf2a1d" stroke-width="8" d="M22 0v44M0 22h44"/>' }
+  };
+  let count = 0;
+  function side({ letters, middle, flag }) {
+    const id = 'flag-' + (++count), ring = (r, name) => `<circle class="${name}" cx="22" cy="22" r="${r}"/>`;
+    return `<svg viewBox="0 0 44 44" aria-hidden="true"><clipPath id="${id}">${ring(21.4, 'cut')}</clipPath>
+      <g clip-path="url(#${id})">${flag}${[20, 18.2, 16.4, 14.6].map(r => ring(r, 'groove')).join('')}<path class="shine" d="M22 22L2-2L16-6zM22 22L42 46L28 50z"/></g>
+      ${ring(21.3, 'edge')}<circle class="middle" cx="22" cy="22" r="12.5" fill="${middle}"/><text x="22" y="27">${letters}</text></svg>`;
+  }
+  document.querySelectorAll('.lang').forEach(e => { e.innerHTML = `<span class="turn">${side(SIDES.de)}${side(SIDES.en)}</span>`; });
 
   window.language = () => lang;
   window.word = (key, value) => WORDS[lang][key].replace('{}', value);
