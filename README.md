@@ -62,6 +62,16 @@ Copy this into the list in `js/records.js` and change it. Only `id`, `title`, `a
 
 Every block ends with a comma. If a comma or quotation mark goes missing, the page tells you. Once it is online, it also names the line.
 
+## Another sentence for “BERT vs Gemma”
+
+The five sentences of the guessing game are in `js/records.js`, under `duel`. Copy one line and change it:
+
+```js
+{ en: 'The text in English.', de: 'Der Text auf Deutsch.', from: 'website.com', is: 'positive', BERT: 'neutral', Gemma: 'positive' },
+```
+
+`is` is the right answer, `BERT` and `Gemma` are what the two models said. The count and the score change by themselves. Keep each text short, name where it is from, and only use sentences both models have really judged.
+
 ## Links for applications
 
 | Address | Opens |
@@ -103,6 +113,7 @@ Save the new version as `cv/Woo-Sung-Hollenhorst-CV.pdf`. Take out the address, 
 | `js/language.js` | The words on the buttons in both languages, and the flag record that switches between them |
 | `js/covers.js` | The sleeve pictures, drawn from numbers |
 | `js/career.js` | The big record on the CV, drawn from its dates |
+| `js/duel.js` | The guessing game on “BERT vs Gemma” |
 | `js/player.js` | How the box, player and records behave |
 | `js/room.js` | The map, the lamp, the painting and the plants |
 | `js/world.js`, `js/flags.js` | The outlines of the countries and their flags |

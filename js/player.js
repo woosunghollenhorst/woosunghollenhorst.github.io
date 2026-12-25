@@ -562,13 +562,15 @@
     const mail = !cover.career && (rec.links || []).some(l => l.url.startsWith('mailto:'));
     const groove = j => { const r = find(j.record), c = r ? [].concat(r.vinyl) : [rec.label]; return [j.colour, ...c, r && r.label, rec.label].find(v => v && contrast(colour(v), '#171210') > 2.6) || rec.label; };
     const career = cover.career ? window.careerRecord(rec.notes, groove, inkOn, j => j.mark || (find(j.record) || {}).mark, years => word('turn', years)) : '';
+    const duel = cover.duel ? window.duelRecord(cover.duel) : '';
     counted = 0;
     card.innerHTML =
-      `<header class="cover${career ? ' has-career' : ''}" style="--bg:${bg};--fg:${fg};--main:${main};--main-ink:${inkOn(main)}">
+      `<header class="cover${career ? ' has-career' : duel ? ' has-duel' : ''}" style="--bg:${bg};--fg:${fg};--main:${main};--main-ink:${inkOn(main)}">
          <div class="cover-text"><h2 id="the-sleeve-title">${esc(rec.heading || rec.title)}</h2>${rec.intro ? `<p>${esc(rec.intro)}</p>` : ''}${career ? links : ''}</div>
-         ${career || `<div class="cover-art" data-main="${main}" data-quiet="${fg}30">${picture}</div>`}
+         ${career || duel || `<div class="cover-art" data-main="${main}" data-quiet="${fg}30">${picture}</div>`}
        </header>
        <div class="sheet" style="--day:${day};--day-ink:${inkOn(day)};--night:${night};--night-ink:${inkOn(night)}">
+         ${duel && rec.intro ? `<p class="part lead">${esc(rec.intro)}</p>` : ''}
          ${rec.facts ? `<section class="part">${facts(rec.facts)}</section>` : ''}
          ${(rec.notes || []).map(part).join('')}
          ${career ? '' : links}
@@ -584,6 +586,7 @@
     card.querySelectorAll('.proof').forEach(b => b.append(disc({ ...find(b.dataset.play), mark: '' })));
     card.querySelectorAll('.job-disc .disc, .proof .disc').forEach(d => d.style.setProperty('--light', '320deg'));
     if (career) { card.querySelector('.career-disc').append(disc({ title: '', vinyl: '#171210', label: rec.label, mark: '' })); window.careerWire(card, rec.notes); }
+    if (duel) { card.querySelector('.duel-disc').append(disc({ title: '', vinyl: rec.vinyl, label: rec.label, mark: '' })); window.duelWire(card, cover.duel, still); }
     const small = disc(next);
     small.style.setProperty('--light', '320deg');
     $('next').prepend(small);

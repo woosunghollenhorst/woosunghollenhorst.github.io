@@ -35,6 +35,7 @@
               { fibres: 3 }                       lines leaving one point
               { spans: [['2018-10', '2024-06']] } periods on a timeline
               { wave: [8, 30, 90, 40] }           the shape of a sound
+              { duel: { … } }                     the guessing game on “BERT vs Gemma”
    facts    short label: answer pairs
    notes    the text. Each part can have heading, when, text, list,
             bars (a small chart; add true to make a row stand out),
@@ -277,7 +278,24 @@ window.RECORDS = [
     mark: '80%',
     tune: { name: 'Cool Vibes', file: 'music/cool-vibes.mp3', by: 'Kevin MacLeod', url: 'https://incompetech.com', licence: 'CC BY 4.0' },
     intro: 'Can a small, fine-tuned model read financial news better than a larger general one?',
-    cover: { arcs: [80, 74.8, 68.3] },
+    cover: {
+      /* The guessing game. For another sentence, copy one line: the text in both languages, the site it is from,
+         what it is, and what each of the two said (positive, neutral or negative). */
+      duel: {
+        sides: ['Gemma', 'BERT'],
+        news: [
+          { en: 'There’s no telling if Starboard will prevail in a looming proxy fight with Yahoo.', de: 'Ob sich Starboard in einem drohenden Machtkampf mit Yahoo durchsetzt, lässt sich nicht sagen.', from: 'venturebeat.com', is: 'neutral', BERT: 'neutral', Gemma: 'negative' },
+          { en: '… growth strategy that looks a lot like some successful investments of the past decade.', de: '… Wachstumsstrategie, die stark an einige erfolgreiche Investments der letzten zehn Jahre erinnert.', from: 'fool.com', is: 'positive', BERT: 'neutral', Gemma: 'positive' },
+          { en: 'These three telecom operators are not generating substantial increase in revenues.', de: 'Diese drei Telekomanbieter erzielen kein nennenswertes Umsatzwachstum.', from: 'telecomlead.com', is: 'negative', BERT: 'negative', Gemma: 'neutral' },
+          { en: '… the new grapple increases productivity in thinning or heavy load applications.', de: '… der neue Greifer steigert die Produktivität beim Durchforsten und bei schweren Lasten.', from: 'rockroadrecycle.com', is: 'positive', BERT: 'neutral', Gemma: 'positive' },
+          { en: '… the plan’s compensation was insufficient both in size and in who the plan benefited.', de: '… die Entschädigung reiche nicht aus, weder in der Höhe noch beim Kreis der Begünstigten.', from: 'topclassactions.com', is: 'negative', BERT: 'negative', Gemma: 'neutral' }
+        ],
+        end: {
+          en: 'These are sentences where the two disagreed. Over all 500 in the test, BERT got 400 right and Gemma 374.',
+          de: 'Bei diesen Sätzen waren sich die beiden nicht einig. Von allen 500 im Test hat BERT 400 richtig erkannt und Gemma 374.'
+        }
+      }
+    },
     facts: {
       'When': 'April 2026',
       'Where': 'MSc coursework, Dublin City University',

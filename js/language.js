@@ -21,7 +21,13 @@
       play: 'Play the music', pause: 'Pause the music', playThis: 'Play {}',
       volume: 'Volume', mute: 'Mute', lamp: 'Lamp', backShort: 'Records',
       map: 'World map of the places I’ve been, opens large', mapTitle: 'Where I’ve been', mapClose: 'Close the map',
-      mapCount: '{} places so far.', mapRead: 'Point at one to read about it.', mapReadTouch: 'Tap one to read about it.'
+      mapCount: '{} places so far.', mapRead: 'Point at one to read about it.', mapReadTouch: 'Tap one to read about it.',
+      /* the guessing game on BERT vs Gemma */
+      game: 'Good news or bad news?', positive: 'Positive', neutral: 'Neutral', negative: 'Negative',
+      guess: 'Pick one, then see what the two models said.', shortened: '{}, shortened', you: 'You', yours: 'You',
+      allRight: '{mood} is right. All three got it.', youAndOne: '{mood} is right. You and {yes} got it.', youOnly: '{mood} is right. Only you got it.',
+      bothModels: '{mood} is right. Both models got it.', oneModel: '{mood} is right. Only {yes} got it.', nobody: '{mood} is right. Nobody got it.',
+      said: '{a} said {x}, {b} said {y}.', nextNews: 'Next sentence', toResult: 'See the result', again: 'Play again'
     },
     de: {
       toOther: 'Read in English',
@@ -36,7 +42,12 @@
       play: 'Musik abspielen', pause: 'Musik anhalten', playThis: '{} abspielen',
       volume: 'Lautstärke', mute: 'Ton aus', lamp: 'Lampe', backShort: 'Platten',
       map: 'Weltkarte mit den Orten, an denen ich war, öffnet sich groß', mapTitle: 'Wo ich schon war', mapClose: 'Karte schließen',
-      mapCount: 'Bisher {} Orte.', mapRead: 'Zum Lesen auf einen zeigen.', mapReadTouch: 'Zum Lesen einen antippen.'
+      mapCount: 'Bisher {} Orte.', mapRead: 'Zum Lesen auf einen zeigen.', mapReadTouch: 'Zum Lesen einen antippen.',
+      game: 'Gute oder schlechte Nachricht?', positive: 'Positiv', neutral: 'Neutral', negative: 'Negativ',
+      guess: 'Erst tippen, dann antworten die beiden Modelle.', shortened: '{}, gekürzt und übersetzt', you: 'Tipp', yours: 'Tipps',
+      allRight: '{mood} stimmt. Beide Modelle haben es auch erkannt.', youAndOne: '{mood} stimmt. {yes} hat es auch erkannt, {no} nicht.', youOnly: '{mood} stimmt. Beide Modelle lagen daneben.',
+      bothModels: 'Richtig ist {mood}. Beide Modelle haben es erkannt.', oneModel: 'Richtig ist {mood}. Nur {yes} hat es erkannt.', nobody: 'Richtig ist {mood}. Auch die Modelle lagen daneben.',
+      said: '{a} sagte {x}, {b} {y}.', nextNews: 'Nächster Satz', toResult: 'Zum Ergebnis', again: 'Noch einmal'
     }
   };
 
@@ -61,7 +72,8 @@
   document.querySelectorAll('.lang').forEach(e => { e.innerHTML = `<span class="turn">${side(SIDES.de)}${side(SIDES.en)}</span>`; });
 
   window.language = () => lang;
-  window.word = (key, value) => WORDS[lang][key].replace('{}', value);
+  /* word('next'), word('turn', 8), or with several values: word('oneModel', { mood: 'Neutral', yes: 'BERT' }) */
+  window.word = (key, value) => value && typeof value === 'object' ? WORDS[lang][key].replace(/\{(\w+)\}/g, (all, k) => value[k] ?? all) : WORDS[lang][key].replace('{}', value);
 
   function write() {
     document.documentElement.lang = lang;
