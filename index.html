@@ -15,6 +15,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/righteous.woff2" as="font" type="font/woff2" crossorigin>
+<!-- the lamp was on: dim the room before it is drawn, so that nothing flashes -->
+<script>try { if (sessionStorage.getItem('records-evening')) document.documentElement.classList.add('evening'); } catch (e) { /* private window */ }</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
