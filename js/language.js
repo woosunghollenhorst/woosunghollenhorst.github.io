@@ -54,8 +54,8 @@
   let count = 0;
   function side({ letters, middle, flag }) {
     const id = 'flag-' + (++count), ring = (r, name) => `<circle class="${name}" cx="22" cy="22" r="${r}"/>`;
-    return `<svg viewBox="0 0 44 44" aria-hidden="true"><clipPath id="${id}">${ring(21.4, 'cut')}</clipPath>
-      <g clip-path="url(#${id})">${flag}${[20, 18.2, 16.4, 14.6].map(r => ring(r, 'groove')).join('')}<path class="shine" d="M22 22L2-2L16-6zM22 22L42 46L28 50z"/></g>
+    return `<svg viewBox="0 0 44 44" aria-hidden="true"><clipPath id="${id}">${ring(21.4, 'round')}</clipPath>
+      <g clip-path="url(#${id})">${flag}${[20, 18.2, 16.4, 14.6].map(r => ring(r, 'ridge')).join('')}<path class="shine" d="M22 22L2-2L16-6zM22 22L42 46L28 50z"/></g>
       ${ring(21.3, 'edge')}<circle class="middle" cx="22" cy="22" r="12.5" fill="${middle}"/><text x="22" y="27">${letters}</text></svg>`;
   }
   document.querySelectorAll('.lang').forEach(e => { e.innerHTML = `<span class="turn">${side(SIDES.de)}${side(SIDES.en)}</span>`; });
