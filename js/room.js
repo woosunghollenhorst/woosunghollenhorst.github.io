@@ -144,7 +144,7 @@
   document.addEventListener('language', () => { if (atlas.open) { list(); tell(told); } });
 
   /* -------------------------------------------------------------- the lamp */
-  const lamps = document.querySelectorAll('.lamp, .lamp-small');     // on a phone the open box hides the lamp, so a small one stands in the box
+  const lamps = document.querySelectorAll('.lamp, .lamp-small');     // on a phone the open box hides most of the lamp, so a small one stands in the box too
   function evening(on) {
     root.classList.toggle('evening', on);
     lamps.forEach(l => l.setAttribute('aria-pressed', on));

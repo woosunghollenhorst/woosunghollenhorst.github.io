@@ -241,7 +241,7 @@
   }
   function settle() {
     room.classList.add('is-flat');
-    deck.inert = false; $('map').inert = true; $('lamp').inert = upright.matches;      // these now hang or stand behind the box
+    deck.inert = false; $('map').inert = true;      // the map now hangs behind the box, the lamp still peeks out
     wall.inert = room.classList.contains('notes-open');
     hang();
     if (!current) button(RECORDS[0].id).focus({ preventScroll: true });
@@ -251,7 +251,7 @@
     closeSleeve();
     if (playing) pause();
     clearTimeout(moving);
-    deck.inert = wall.inert = true; $('map').inert = $('lamp').inert = false;
+    deck.inert = wall.inert = true; $('map').inert = false;
     scene.style.transition = '';
     stepBack();
     room.classList.remove('is-flat');
@@ -668,7 +668,6 @@
   }
   addEventListener('hashchange', route);
 
-  upright.addEventListener('change', () => { $('lamp').inert = !closed() && upright.matches; });      // a turned phone
   let resize = 0;
   addEventListener('resize', () => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
   function fit() { if (closed()) stepBack(); hang(); paint(); }
