@@ -226,7 +226,9 @@
     const x = box.offsetLeft + w / 2, y = box.offsetTop + box.offsetHeight;        // foot of the base
     const s = up ? Math.min(.50 * H / h, .74 * W / w, .95) : Math.min(.565 * H / h, .42 * W / w, .84);
     const foot = up ? .76 * H : .785 * H;
-    room.style.setProperty('--far', `translate(${(W / 2 - s * x).toFixed(1)}px, ${(foot - s * y).toFixed(1)}px) scale(${s.toFixed(4)})`);
+    const left = (W / 2 - s * x).toFixed(1), top = (foot - s * y).toFixed(1);
+    room.style.setProperty('--far', `translate(${left}px, ${top}px) scale(${s.toFixed(4)})`);
+    room.style.setProperty('--back', `scale(${1 / s.toFixed(4)}) translate(${-left}px, ${-top}px)`);      // the other way round: things at the top of the screen, such as the lights at Christmas
     shineAt($('lid-disc'), $('lid-disc').firstChild);
   }
 

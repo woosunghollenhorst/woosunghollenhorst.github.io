@@ -72,6 +72,31 @@ The five sentences of the guessing game are in `js/records.js`, under `duel`. Co
 
 `is` is the right answer, `BERT` and `Gemma` are what the two models said. The count and the score change by themselves. Keep each text short, name where it is from, and only use sentences both models have really judged.
 
+## Decorations through the year
+
+The vase on the sideboard changes with the date on the visitor's device. To look at another day, add it to the address: `https://woosunghollenhorst.github.io/?day=2027-03-28`.
+
+| When | What |
+| --- | --- |
+| 1 to 26 December | Fir with lights, and lights on the wall |
+| 27 December to the end of February | Fir with red berries |
+| 31 December to 2 January | Sparklers, a lucky pig, and fireworks in the painting |
+| Korean New Year | Plum blossom and a lucky pouch |
+| Hari Raya | Ketupat and two small lamps |
+| 17 March | Shamrocks in the clay pot |
+| March to May | Buds, then blossom from 20 March |
+| Easter, from a week before | Painted eggs |
+| June to August | Sunflowers |
+| Oktoberfest | A gingerbread heart, a pretzel and a blue and white bow |
+| Chuseok | Lantern flowers, and a full moon in the painting |
+| September to November | Lantern flowers |
+| Deepavali | Marigolds and clay lamps |
+| 28 to 31 October | A pumpkin |
+
+It is all in `js/seasons.js`. Easter and Oktoberfest are worked out for every year. Korean New Year, Hari Raya, Chuseok and Deepavali follow the moon, so their dates are listed at the top of that file until 2032. Add new years there. Each of them is shown from the day before to the day after.
+
+Phones have no room for the vase. There, only the lights on the wall and the painting change.
+
 ## Links for applications
 
 | Address | Opens |
@@ -116,6 +141,7 @@ Save the new version as `cv/Woo-Sung-Hollenhorst-CV.pdf`. Take out the address, 
 | `js/duel.js` | The guessing game on “BERT vs Gemma” |
 | `js/player.js` | How the box, player and records behave |
 | `js/room.js` | The map, the lamp, the telephone, the painting and the plants |
+| `js/seasons.js` | The decorations through the year |
 | `js/world.js`, `js/flags.js` | The outlines of the countries and their flags |
 | `css/style.css` | How it looks |
 | `images`, `music`, `fonts`, `cv` | The files the site uses |
