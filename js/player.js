@@ -117,7 +117,7 @@
     $('wall-name').textContent = OWNER.name;
     $('shut').title = word('close');
     $('shut').setAttribute('aria-label', `${OWNER.name}. ${word('close')}`);
-    $('wall-links').innerHTML = $('reach').innerHTML = [[word('email'), 'mailto:' + OWNER.email], ['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]]
+    $('reach').innerHTML = [[word('email'), 'mailto:' + OWNER.email], ['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]]
       .map(([t, u]) => `<a href="${esc(u)}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`).join('');
   }
   names();
