@@ -37,6 +37,9 @@
   --box-top: clamp(18px, 5vh, 70px);                  /* wall above */
   --box-foot: clamp(44px, 10vh, 130px);               /* sideboard below */
   --rim: clamp(9px, 1.05vw, 18px);
+  --bar: 68px;                                        /* height of the top line, on the wall and on an open record */
+  --edge: clamp(14px, 1.9vw, 36px);                   /* and its distance to the side */
+  --disc: 40px;                                       /* the flag record in it */
 }
 
 :root.evening {
@@ -97,7 +100,9 @@ svg, img { display: block; max-width: 100%; }
 .stem { fill: #cfa35b; } .stem-side { fill: #b4883f; }
 .shade { fill: #fdf1da; transition: fill .4s; } .shade-side { fill: #ecd6b3; transition: fill .4s; }
 .evening .shade { fill: #fff0c4; } .evening .shade-side { fill: #ffdd97; }
-.lamp-small { display: none; flex: none; align-self: center; width: 44px; height: 44px; align-items: center; justify-content: center; }
+/* the small lamp and the flag record: one pair, in the same place on the wall and on an open record */
+.wall > .tools, .card > .tools { position: absolute; z-index: 2; top: 0; right: var(--edge); height: var(--bar); display: flex; align-items: center; gap: 4px; }
+.lamp-small { display: none; flex: none; width: 44px; height: 44px; align-items: center; justify-content: center; }
 .lamp-small svg { width: 28px; overflow: visible; translate: 0 1px; } .lamp-small path { stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
 .evening .lamp-small .shade { fill: #ffdf96; } .evening .lamp-small svg { filter: drop-shadow(0 0 7px rgba(255, 205, 122, .75)); }
 .back .short { display: none; }
@@ -213,16 +218,16 @@ svg, img { display: block; max-width: 100%; }
 .slot .label-more, .air .label-more { opacity: 1; }
 
 /* ---------------------------------------------------------------- wall */
-.wall { color: var(--wall-ink); transition: color .8s; display: flex; flex-direction: column; background: radial-gradient(120% 95% at 12% 0, #f8d9b5 0, #f0c69d 60%, #e9ba8f 100%); padding: clamp(12px, 2.6vh, 30px) clamp(14px, 1.9vw, 36px) clamp(8px, 1.6vh, 20px); }
-.wall-head { flex: none; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 18px; margin-bottom: clamp(8px, 2.2vh, 26px); }
-.wall-name { font: 400 clamp(19px, 1.6vw, 40px)/1.15 var(--display); text-align: left; }
+.wall { color: var(--wall-ink); transition: color .8s; display: flex; flex-direction: column; background: radial-gradient(120% 95% at 12% 0, #f8d9b5 0, #f0c69d 60%, #e9ba8f 100%); padding: calc((var(--bar) - 40px) / 2) var(--edge) clamp(8px, 1.6vh, 20px); }
+.wall-head { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 18px; padding-right: calc(var(--disc) + 10px); margin-bottom: clamp(8px, 2.2vh, 26px); }
+.wall-name { min-height: 40px; font: 400 clamp(19px, 1.6vw, 40px)/1.15 var(--display); text-align: left; }
 .wall-name:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.wall-links, .wall-links nav { display: flex; gap: 4px 15px; font-size: clamp(15px, .42vw + 9.4px, 20px); }
+.wall-links { display: flex; gap: 4px 15px; font-size: clamp(15px, .42vw + 9.4px, 20px); }
 .wall-links a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
 .wall-links a:hover { text-decoration-thickness: 3px; }
 
 /* the small record that switches the language: a flag on each side, drawn in js/language.js */
-.lang { --disc: 40px; position: relative; flex: none; align-self: center; width: var(--disc); height: var(--disc); border-radius: 50%; transition: scale .2s; }
+.lang { position: relative; flex: none; width: var(--disc); height: var(--disc); border-radius: 50%; transition: scale .2s; }
 .lang::before { content: ""; position: absolute; inset: calc((var(--disc) - 46px) / 2); }   /* a little more room for a finger */
 .lang:hover { scale: 1.07; }
 .turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4, .1, .3, 1); }
@@ -261,10 +266,10 @@ svg, img { display: block; max-width: 100%; }
 /* -------------------------------------------------------------- sleeve */
 .sleeve { font-size: clamp(16.5px, .42vw + 11px, 21px); position: absolute; z-index: 20; overflow: hidden; outline: 0; visibility: hidden; transition: visibility 0s .6s;
   left: calc(50% + var(--rim)); right: calc(var(--box-x) + var(--rim)); top: calc(var(--box-top) + var(--rim)); bottom: calc(var(--box-foot) + var(--rim)); border-radius: 4px; }
-.card { height: 100%; display: flex; flex-direction: column; overflow: hidden; color: var(--page-ink); background: var(--page); transform: translateX(102%); transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+.card { position: relative; height: 100%; display: flex; flex-direction: column; overflow: hidden; color: var(--page-ink); background: var(--page); transform: translateX(102%); transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
 .notes-open .sleeve { visibility: visible; transition: none; }
 .notes-open .card { transform: none; }
-.card-bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 2.6vw, 40px); min-height: 52px; }
+.card-bar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(18px, 2.6vw, 40px); height: var(--bar); }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-left: -8px; padding: 0 10px 0 4px; font-weight: 600; font-size: .95em; }
 .back svg { width: 22px; }
 .back:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -420,10 +425,10 @@ svg, img { display: block; max-width: 100%; }
   .atlas-names { flex: 1 1 auto; min-height: 0; max-height: none; align-content: start; }
   .atlas-names button { min-height: 40px; }
 
-  .wall { padding: 12px 14px 8px; }
-  .wall-head { margin-bottom: 4px; } .wall-name { font-size: 20px; }
-  .wall-links { width: 100%; } .wall-links, .wall-links nav { font-size: 15px; gap: 0 16px; } .wall-links a { min-height: 34px; }
-  .wall-links .lang { --disc: 34px; } .card .lang { --disc: 36px; }
+  :root { --bar: 52px; --edge: 14px; --disc: 36px; }
+  .wall { padding-bottom: 8px; }
+  .wall-head { margin-bottom: 4px; padding-right: 0; } .wall-name { font-size: clamp(16px, 5vw, 20px); }
+  .wall-links { width: 100%; margin-top: -6px; font-size: 15px; gap: 0 16px; } .wall-links a { min-height: 34px; }
   .hang { margin-bottom: 4px; } .records.scrolls:not(.sideways) { row-gap: 10px; }
   .rec { font-size: calc(clamp(12.5px, 3.6vw, 14px) * var(--text, 1)); } .rec-title { line-height: 1.2; }
   .rec-about { display: none; }
@@ -442,13 +447,11 @@ svg, img { display: block; max-width: 100%; }
 
   /* the box hides the lamp here, so a small one stands in the lid and on the sleeve */
   .lamp-small { display: inline-flex; }
-  .wall-links .lamp-small { margin: -5px -9px -5px auto; }     /* on one line with the flag record */
-  .card-bar .lamp-small { margin: 0 6px 0 auto; }
   .cover { min-height: 0; }
 }
 @media (min-width: 600px) and (max-aspect-ratio: 1/1), (min-width: 600px) and (max-width: 820px) and (max-aspect-ratio: 13/10) {
   .volume input { display: block; }
-  .wall-links .lang, .card .lang { --disc: 40px; } .card-bar .lamp-small { margin-right: 14px; }
+  :root { --bar: 60px; --edge: 18px; --disc: 40px; }
   .atlas { width: 96vw; height: fit-content; max-height: 96vh; } .atlas-map svg { width: 100%; height: auto; }
   .rec { font-size: calc(16px * var(--text, 1)); }
   .controls { font-size: 17px; } .now-text b { font-size: 21px; }
@@ -460,10 +463,10 @@ svg, img { display: block; max-width: 100%; }
   .power { width: 48px; } .volume input { display: none; } .now-text { line-height: 1.25; }
   .now-actions button { min-height: 26px; }
   .now-text b.long { font-size: .92em; line-height: 1; padding: 0; } .now-text b.long + span { line-height: 1.15; }
-  .wall { padding: 10px 14px 6px; } .wall-head { margin-bottom: 2px; } .wall-name { font-size: 18px; }
-  .wall-links, .wall-links nav { font-size: 14px; gap: 0 14px; } .wall-links a { min-height: 30px; } .wall-links .lang { --disc: 30px; } .card .lang { --disc: 34px; }
+  :root { --bar: 44px; --edge: 14px; --disc: 34px; }
+  .wall { padding-bottom: 6px; } .wall-head { margin-bottom: 2px; } .wall-name { font-size: 18px; }
+  .wall-links { margin-top: -5px; font-size: 14px; gap: 0 14px; } .wall-links a { min-height: 30px; }
   .rec { font-size: calc(13px * var(--text, 1)); } .hang { margin-bottom: 4px; } .rec-about { display: none; }
-  .card-bar { min-height: 42px; }
   .atlas { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-width: 6px; }
   .atlas[open] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.9fr) minmax(0, 1fr); }
   .atlas-head { grid-column: 1 / 3; padding-block: 2px; } .atlas-head h2 { font-size: 22px; } .atlas-note { font-size: 15px; }
@@ -488,9 +491,8 @@ svg, img { display: block; max-width: 100%; }
 .plain { position: fixed; inset: auto 0 0; z-index: 99; padding: 20px; background: var(--paper); }
 @media print {
   html, body { height: auto; overflow: visible; background: #fff; }
-  .room { position: static; background: none; } .scene, .air, .card-bar, .next, .links, .music { display: none; }
+  .room { position: static; background: none; } .scene, .air, .card-bar, .card > .tools, .next, .links, .music { display: none; }
   .sleeve, .card, .card-scroll { position: static; width: auto; height: auto; overflow: visible; box-shadow: none; padding: 0; visibility: visible; transform: none; }
 }
-@media (min-width: 640px) and (max-aspect-ratio: 1/1), (min-width: 640px) and (max-width: 820px) and (max-aspect-ratio: 13/10) { .wall-links { width: auto; } }
-@media (max-width: 345px) and (max-aspect-ratio: 1/1) { .wall-links, .wall-links nav { gap: 0 7px; } }
+@media (min-width: 640px) and (max-aspect-ratio: 1/1), (min-width: 640px) and (max-width: 820px) and (max-aspect-ratio: 13/10) { .wall-head { padding-right: 104px; } .wall-links { width: auto; margin-top: 0; } }
 @media (max-width: 399px) and (max-aspect-ratio: 1/1) { .back .long { display: none; } .back .short { display: inline; } }
