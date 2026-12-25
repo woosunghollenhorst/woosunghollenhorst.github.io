@@ -87,6 +87,7 @@ The vase on the sideboard changes with the date on the visitor's device. To look
 | March to May | Buds, then blossom from 20 March |
 | Easter, from a week before | Painted eggs |
 | June to August | Sunflowers |
+| 10 July | A small cake with candles, and coloured flags along the wall |
 | Oktoberfest | A gingerbread heart, a pretzel and a blue and white bow |
 | Chuseok | Lantern flowers, and a full moon in the painting |
 | September to November | Lantern flowers |
@@ -95,7 +96,7 @@ The vase on the sideboard changes with the date on the visitor's device. To look
 
 It is all in `js/seasons.js`. Easter and Oktoberfest are worked out for every year. Korean New Year, Hari Raya, Chuseok and Deepavali follow the moon, so their dates are listed at the top of that file until 2032. Add new years there. Each of them is shown from the day before to the day after.
 
-Phones have no room for the vase. There, only the lights on the wall and the painting change.
+Phones have no room for the vase. There, only what hangs on the wall changes: lights, flags and the painting.
 
 ## Links for applications
 

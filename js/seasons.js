@@ -3,8 +3,8 @@
    One vase on the sideboard that changes with the seasons, and a small
    extra for a few holidays. It follows the date on the visitor's device.
    To see another day, add it to the address: yoursite/?day=2027-03-28
-   Phones have no room for the vase. There, only the lights on the wall
-   and the painting change.
+   Phones have no room for the vase. There, only what hangs on the wall
+   changes: lights, flags and the painting.
    ------------------------------------------------------------------ */
 
 (function () {
@@ -33,6 +33,7 @@
     const moon = far => Object.keys(MOON).find(name => MOON[name].some(x => Math.abs(t - read(x)) <= far));
     // short holidays come before long ones, and holidays before seasons
     if (between([12, 31], [12, 31]) || between([1, 1], [1, 2])) return 'newyear';
+    if (between([7, 10], [7, 10])) return 'cake';
     if (moon(1)) return moon(0) || moon(1);                                     // the day before, the day itself and the day after
     if (between([3, 16], [3, 18])) return 'patrick';
     if (between([10, 28], [10, 31])) return 'halloween';
@@ -116,6 +117,14 @@
     return put(x, y, size, turn, petals(15, 16, '#df9820', 12) + petals(15, 14.5, '#f7bd3a', 0) + dot(0, 0, 12.5, '#6b3f26') + dot(0, 0, 8, '#53301d'));
   }
 
+  const sunflowers = () => each(['M-2-78C-8-105-20-120-36-140', 'M0-78C2-115 2-140 6-178', 'M3-78C10-102 26-112 42-126'], d => line('#5a8451', 5, d)) + leaf(-10, -100, -165, 34, '#6f9a62', '#5a8451') + leaf(4, -118, -28, 36, '#6f9a62', '#5a8451') + leaf(-6, -86, -20, 26, '#7aa56c', '#64905a') + vase + sunflower(-38, -146, .95, 8) + sunflower(45, -131, .88, 0) + sunflower(6, -184, 1.08, 4);
+
+  // a small cake on a stand, for 10 July
+  const ICING = 'M-28-37c0-5 3-7 8-7h40c5 0 8 2 8 7v3c0 3.500-5 3.500-5 0 0-3-4-3-4 0v4c0 4-6 4-6 0v-4c0-3-5-3-5 0v1c0 3.500-5.500 3.500-5.500 0v-1c0-3-5-3-5 0v5c0 4-6 4-6 0v-5c0-3-5-3-5 0v1c0 3.500-5 3.500-5 0v-1c0-3-4.500-3-4.500 0v2c0 3.500-5 3.500-5 0z';
+  const cake = '<g transform="translate(86 0)">' + fill('#c99b4f', 'M-14 0h28c-3-5-9-6-9-12H-5c0 6-6 7-9 12z') + fill('#a87c36', 'M1 0h13c-3-5-9-6-9-12H1z') + '<rect x="-36" y="-15.500" width="72" height="5" rx="2.500" fill="#dcb568"/>' + fill('#8c4c2b', 'M-26-40h52v25h-52z') + fill('#743c20', 'M8-40h18v25H5c4-8 4-17 3-25z') + fill('#f3dcb8', 'M-26-27.500h52v3.500h-52z') +
+    `<clipPath id="icing"><path d="${ICING}"/></clipPath>` + fill('#fdf1dc', ICING) + '<path clip-path="url(#icing)" fill="#ecdcc0" d="M9-46h20v22H8c2-7 2-14 1-22z"/>' + each([[-14, '#d8553c'], [0, '#4a86bf'], [14, '#e9ab25']], (x, c) => `<rect x="${x - 2}" y="-57" width="4" height="13.500" rx="1" fill="${c}"/>`) + '</g>';
+  const candles = '<g transform="translate(86 0)">' + each([-14, 0, 14], x => put(x, 1, 1, 0, line('#4a2b1b', 1.2, 'M0-57.500v-4') + fill('#ffb23e', 'M0-72c4.500 5.500 5 9 0 14-5-5-4.500-8.500 0-14z') + fill('#fff2bd', 'M0-66.500c2.200 3 2.600 5.500 0 8-2.600-2.500-2.200-5 0-8z'))) + '</g>';
+
   const pouch = '<g transform="translate(56 -151)">' + line('#dba93f', 2, 'M0 0C-2 8-3 12 0 20') + '<g transform="translate(0 22)">' + fill('#d23b2e', 'M-9 8C-20 14-24 28-19 38c3 7 35 7 38 0C24 28 20 14 9 8z') + fill('#b22d23', 'M0 8h9c11 6 15 20 10 30-2 4-11 5-19 5 9-9 9-24 0-35z') + fill('#d23b2e', 'M-12-3Q-6 1 0-4 6 1 12-3L8 8H-8z') + fill('#b22d23', 'M0-4Q6 1 12-3L8 8H0z') +
     '<rect x="-10" y="5.500" width="20" height="4.600" rx="2.300" fill="#e8bd55"/>' + line('#e8bd55', 2, 'M-3 10C-8 16-9 20-8 27M3 10C8 16 9 20 8 25') + fill('#e8bd55', 'M-10.500 26h5l1.500 9h-8zM5.500 24h5l1.500 9H4z') + '<g transform="translate(0 25)">' + ring(5, 4.6, (a, b) => dot(a, b, 3.4, '#f6d684')) + dot(0, 0, 2.2, '#b22d23') + '</g></g></g>';
 
@@ -158,7 +167,7 @@
     winter: () => ({ vase: fir() + vase }),
     christmas: () => {
       const bulbs = [[-34, -152], [16, -168], [-56, -138], [55, -151], [-12, -172], [28, -120], [-28, -104], [40, -176], [3, -142]];
-      return { vase: fir() + vase, shine: each(bulbs, (x, y) => dot(x, y, 3.4, '#fff0c9')), halo: each(bulbs, (x, y) => glow(x, y, 22, '#ffc970')), wall: true };
+      return { vase: fir() + vase, shine: each(bulbs, (x, y) => dot(x, y, 3.4, '#fff0c9')), halo: each(bulbs, (x, y) => glow(x, y, 22, '#ffc970')), wall: 'lights' };
     },
     newyear: () => ({
       vase: each(STICKS, (x, y) => line('#8d8378', 2.2, `M${f(x * .12)}-76L${x} ${y}`)) + vase + pig,
@@ -175,9 +184,10 @@
       vase: branch() + each([[-35, -170, -120, 17, '#8fb67a'], [-54, -131, -165, 17, '#8fb67a'], [23, -188, -60, 17, '#8fb67a'], [-9, -186, -95, 16, '#9cc187'], [10, -151, -150, 15, '#9cc187'], [30, -141, -75, 16, '#8fb67a'], [-28, -155, -20, 14, '#9cc187']], (x, y, g, l, c) => leaf(x, y, g, l, c)) + cherry([[-20, -138, .72, 0], [13, -164, .72, 20], [44, -146, .72, 40]]) + vase +
         each([[-52, -104, -131, '#d8553c', '#fbead2', 'stripes'], [-27, -126, -154, '#e9ab25', '#fff6e2', 'dots'], [20, -152, -182, '#4a9acb', '#fdf3e2', 'wave'], [55, -122, -151, '#fbf3e2', '#5d9a62', 'band'], [34, -108, -142, '#8f5a8e', '#f7d9e3', 'dots']], egg)
     }),
-    summer: () => ({ vase: each(['M-2-78C-8-105-20-120-36-140', 'M0-78C2-115 2-140 6-178', 'M3-78C10-102 26-112 42-126'], d => line('#5a8451', 5, d)) + leaf(-10, -100, -165, 34, '#6f9a62', '#5a8451') + leaf(4, -118, -28, 36, '#6f9a62', '#5a8451') + leaf(-6, -86, -20, 26, '#7aa56c', '#64905a') + vase + sunflower(-38, -146, .95, 8) + sunflower(45, -131, .88, 0) + sunflower(6, -184, 1.08, 4) }),
+    summer: () => ({ vase: sunflowers() }),
     chuseok: () => ({ vase: autumn() + onFloor(52, 8, 22, ...RUST), painting: 'moon' }),
     oktoberfest: () => ({ vase: branch('#8a5a35') + autumnLeaves() + leaf(9, -140, -170, 22, ...AMBER) + vase + each([[-54, -131, .95, 6], [-33, -160, .85, -4], [17, -172, .82, 3], [-8, -112, .72, 0]], lantern) + ribbon + heart + pretzel }),
+    cake: () => ({ vase: sunflowers() + cake, shine: candles, halo: glow(72, -64, 34) + glow(86, -64, 42) + glow(100, -64, 34), wall: 'flags' }),
     autumn: () => ({ vase: autumn() + onFloor(52, 8, 22, ...RUST) + onFloor(86, -10, 20, ...AMBER) }),
     deepavali: () => ({
       vase: branch('#8a5a35') + autumnLeaves() + leaf(9, -150, -20, 20, ...AMBER) + [[-54, -124], [-50, -112], [-42, -102], [-31, -96], [-19, -94], [-7, -97], [3, -104], [11, -115], [56, -144], [55, -131], [55, -118]].map(([x, y], i) => marigold(x, y, i)).join('') + vase + bowl(-68, .84) + bowl(60, 1) + bowl(112, .78),
@@ -209,28 +219,36 @@
     plant.dataset.leaf = '#58a55f';
   }
 
-  if (look.wall) {                                    // Christmas: small lights along the top of the wall
-    const wire = document.createElement('div');
-    wire.className = 'wall-lights';
+  if (look.wall) {                                    // along the top of the wall: small lights at Christmas, coloured flags on 10 July
+    const wire = document.createElement('div'), lights = look.wall === 'lights';
+    wire.className = `along-wall wall-${look.wall}`;
     wire.setAttribute('aria-hidden', 'true');
     scene.append(wire);
     const upright = matchMedia('(max-aspect-ratio: 1/1), (max-width: 820px) and (max-aspect-ratio: 13/10)');
+    const FLAGS = [['#d8553c', '#b9432c'], ['#e9ab25', '#cb9019'], ['#417d7b', '#2f6061'], ['#fdf1dc', '#ecdcc0'], ['#4a86bf', '#386da1']];
     const hang = () => {
       const W = innerWidth, k = Math.max(.58, Math.min(1, innerHeight / 860)), flat = upright.matches || innerHeight < 560;      // little wall above the pictures: hung higher and flatter
       const count = Math.max(2, Math.round(W / (240 * k))), wide = W / count, top = (flat ? 9 : 20) * k, sag = (flat ? 38 : 62) * k;
-      let cable = '', sockets = '', bulbs = '', halos = '';
+      const on = (n, t) => [f((n + t) * wide), f(top + 2 * (1 - t) * t * sag)];                                                   // a point on the cable
+      let cable = '', sockets = '', bulbs = '', halos = '', flags = '', shade = '', c = 0;
       for (let n = 0; n < count; n++) {
-        const a = n * wide;
-        cable += `M${f(a)} ${f(top)}Q${f(a + wide / 2)} ${f(top + sag)} ${f(a + wide)} ${f(top)}`;
+        cable += `M${on(n, 0)}Q${f((n + .5) * wide)} ${f(top + sag)} ${on(n, 1)}`;
         for (const t of [.08, .24, .4, .56, .72, .88]) {
-          const x = f(a + wide * t), y = f(top + 2 * (1 - t) * t * sag);
-          sockets += `<path d="M${f(x - 2.6 * k)} ${f(y - k)}h${f(5.2 * k)}v${f(6 * k)}h${f(-5.2 * k)}z"/>`;
-          bulbs += `<path d="M${f(x - 5 * k)} ${f(y + 5 * k)}h${f(10 * k)}q${f(3 * k)} ${f(8 * k)} ${f(-5 * k)} ${f(17 * k)}q${f(-8 * k)} ${f(-9 * k)} ${f(-5 * k)} ${f(-17 * k)}z"/>`;
-          halos += `<circle cx="${x}" cy="${f(y + 13 * k)}" r="${f(34 * k)}"/>`;
+          if (lights) {
+            const [x, y] = on(n, t);
+            sockets += `<path d="M${f(x - 2.6 * k)} ${f(y - k)}h${f(5.2 * k)}v${f(6 * k)}h${f(-5.2 * k)}z"/>`;
+            bulbs += `<path d="M${f(x - 5 * k)} ${f(y + 5 * k)}h${f(10 * k)}q${f(3 * k)} ${f(8 * k)} ${f(-5 * k)} ${f(17 * k)}q${f(-8 * k)} ${f(-9 * k)} ${f(-5 * k)} ${f(-17 * k)}z"/>`;
+            halos += `<circle cx="${x}" cy="${f(y + 13 * k)}" r="${f(34 * k)}"/>`;
+          } else {
+            const a = on(n, t - .04), b = on(n, t + .08), m = [f((a[0] + b[0]) / 2), f((a[1] + b[1]) / 2)], h = (flat ? 21 : 36) * k, l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            const tip = [f(m[0] - (b[1] - a[1]) / l * h), f(m[1] + (b[0] - a[0]) / l * h)], [light, dark] = FLAGS[c++ % FLAGS.length];
+            flags += `<path fill="${light}" d="M${a}L${b}L${tip}z"/><path fill="${dark}" d="M${m}L${b}L${tip}z"/>`;
+            shade += `M${a}L${b}L${tip}z`;
+          }
         }
       }
-      wire.innerHTML = `<svg width="${W}" height="110" viewBox="0 0 ${W} 110"><radialGradient id="wall-glow">${fade('#ffc46e', .8)}</radialGradient>
-        <g class="halo" fill="url(#wall-glow)">${halos}</g><g class="cable"><path d="${cable}" fill="none" stroke-width="${f(2.4 * k)}"/>${sockets}</g><g class="bulbs">${bulbs}</g></svg>`;
+      wire.innerHTML = `<svg width="${W}" height="110" viewBox="0 0 ${W} 110">` + (lights ? `<radialGradient id="wall-glow">${fade('#ffc46e', .8)}</radialGradient><g class="halo" fill="url(#wall-glow)">${halos}</g>` : `<path fill="#7a3c14" opacity=".15" transform="translate(${f(4 * k)} ${f(5 * k)})" d="${shade}"/><g class="flags">${flags}</g>`) +
+        `<g class="cable"><path d="${cable}" fill="none" stroke-width="${f(2.4 * k)}"/>${sockets}</g>${lights ? `<g class="bulbs">${bulbs}</g>` : ''}</svg>`;
     };
     hang();
     addEventListener('resize', hang);
