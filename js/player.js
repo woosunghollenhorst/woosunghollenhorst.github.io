@@ -218,8 +218,6 @@
   }
 
   /* --------------------------------------------------- opening the box */
-  $('lid-disc').append(disc({ title: '', vinyl: '#211c1a', label: '#c83f27', mark: 'Portfolio' }), peg());
-
   function stepBack() {                               // the view of the closed box: a few steps away from it
     const W = innerWidth, H = innerHeight, up = upright.matches;
     const w = box.offsetWidth / (up ? 1 : 2), h = box.offsetHeight / (up ? 2 : 1);
@@ -229,7 +227,7 @@
     const left = (W / 2 - s * x).toFixed(1), top = (foot - s * y).toFixed(1);
     room.style.setProperty('--far', `translate(${left}px, ${top}px) scale(${s.toFixed(4)})`);
     room.style.setProperty('--back', `scale(${1 / s.toFixed(4)}) translate(${-left}px, ${-top}px)`);      // the other way round: things at the top of the screen, such as the lights at Christmas
-    shineAt($('lid-disc'), $('lid-disc').firstChild);
+    shineAt($('lid-disc'), $('lid-disc').firstElementChild);
   }
 
   const closed = () => room.classList.contains('is-closed');
@@ -294,13 +292,14 @@
   audio.preload = 'none';
   audio.volume = .5;
   if (audio.volume !== .5) room.classList.add('no-volume');   // iPhones only allow their own volume buttons
-  const START = getComputedStyle(fader).display === 'none' ? 50 : 20;   // how loud a first visit is, 0 to 100. Phones have no slider to turn 20 up
+  const START = 20;                                   // how loud a first visit is, 0 to 100
+  const loud = v => Math.min(1, (v / 100) ** (coarse.matches ? 1 : 1.7));      // the slider has finer steps at the quiet end. Phones have no slider, there 20 is simply a fifth
   let volume = START, muted = false, silent = true;   // silent: the needle is still in the air
   try { volume = +(localStorage.getItem('records-volume') ?? START); } catch (e) { /* private window */ }
 
   function applySound() {
     audio.muted = muted || silent;
-    audio.volume = Math.min(1, (volume / 100) ** 1.7);
+    audio.volume = loud(volume);
     mute.setAttribute('aria-pressed', muted || volume === 0);
     fader.value = muted ? 0 : volume;
   }
@@ -341,6 +340,9 @@
   const homes = new Set();                            // records on their way back to the wall
   let current = null, turn = 0, playing = false, broken = null, opening = 0;
   let landing = null;                                 // the record on its way to the platter: { id, el }
+  let quiet = false;                                  // somebody pressed pause: no music until somebody presses play, whatever record comes next
+  let away = false;                                   // silent because another tab is open: goes on by itself on the way back
+  const seen = new Map();                             // how far each record was read, for the back button of the browser
 
   function lift(rec, p) {
     const el = disc(rec), d = Math.max(spot(slot).d, 60);
@@ -393,7 +395,8 @@
   async function play(id, how = {}) {
     const rec = find(id);
     if (!rec) return;
-    if (id === current && !how.el) { openSleeve(); if (!playing) resume(); return; }
+    const sound = !how.still && !quiet;
+    if (id === current && !how.el) { openSleeve(); if (sound && !playing) resume(); return; }
 
     const me = ++turn, old = current, oldDisc = slot.querySelector('.disc');
     turnBack();
@@ -401,15 +404,15 @@
     let from = how.el;
     if (!from && !how.still) from = lift(rec, spot(button(id).querySelector('.hang')));
     if (old && old !== id && oldDisc && !how.still) goHome(old, lift(find(old), spot(slot)));
+    if (old) seen.set(old, card.scrollTop);
     slot.replaceChildren();
-    current = id; playing = !how.still; silent = true;
+    current = id; playing = sound; silent = true;
     mark(); arm(ARM.rest); motor(false);
-    if (!how.still) {                                 // start loading inside the click, still silent
-      audio.src = rec.tune.file; applySound();
-      audio.play().catch(() => {});
-    }
-    fill(rec); say();
-    if (location.hash.slice(1) !== id) { skipRoute = true; location.hash = id; }
+    audio.src = rec.tune.file; applySound();
+    if (sound) start();                               // it loads inside the click, still silent
+    fill(rec, how.at !== undefined); say();
+    if (how.at) card.scrollTop = how.at;
+    address(id);
     document.title = `${rec.title} | ${OWNER.name}`;
 
     // on a phone the sleeve would hide the platter, so let the record land first
@@ -430,29 +433,34 @@
     slot.append(big);
     shineAt(slot, big);
     spin(big.querySelector('.wax'));
-    if (how.still) audio.src = rec.tune.file;         // opened from a link: wait for the play button
-    if (!playing) return;
+    if (!playing) return;                             // opened from a link, or after a pause: it waits for the play button
 
     motor(true); arm(ARM.start);
     await wait(780);
     if (me === turn && playing) needle(0);
   }
 
+  function start() {                                  // a browser that wants a click first: show the play button
+    audio.play().catch(e => { if (e.name === 'NotAllowedError' && playing) pause(); });
+  }
   function needle(at) {                               // the needle touches down
     if (at !== undefined) { try { audio.currentTime = at; } catch (e) { /* not loaded yet, starts at 0 anyway */ } }
     silent = false; applySound();
-    if (audio.paused) audio.play().catch(() => {});
+    if (!audio.paused) return;
+    if (document.hidden) away = true; else start();
   }
   function resume() {
     if (broken) { broken = null; audio.load(); }      // try the missing file again
+    quiet = false;
     playing = true; motor(true); arm(groove()); say();
-    audio.play().catch(() => {});
+    start();
     const me = turn;
     wait(700).then(() => { if (me === turn && playing) needle(); });
   }
   function pause() {
     playing = false; motor(false); audio.pause(); silent = true; arm(ARM.rest); say();
   }
+  function stop() { quiet = true; pause(); }
   function putBack(el) {
     const id = current;
     if (!id) return;
@@ -466,7 +474,7 @@
     clean();
   }
 
-  power.addEventListener('click', () => { if (current) playing ? pause() : resume(); });
+  power.addEventListener('click', () => { if (current) playing ? stop() : resume(); });
   $('put-back').addEventListener('click', () => putBack());
   $('read').addEventListener('click', openSleeve);
   audio.addEventListener('timeupdate', () => { if (playing && !silent) arm(groove()); });
@@ -480,9 +488,17 @@
     broken = current;
     pause();
   });
+  // the music can also be stopped and started from outside: headphones pulled out, a phone call, the pause key. The record does the same
+  audio.addEventListener('pause', () => { if (playing && audio.paused && !audio.ended && !away) stop(); });
+  audio.addEventListener('play', () => {
+    if (audio.paused) return;
+    away = false;
+    if (!current || closed()) audio.pause();          // nothing lies on the platter, or the box is shut
+    else if (!playing) resume();
+  });
   document.addEventListener('visibilitychange', () => {
-    if (!current || !playing) return;
-    if (document.hidden) audio.pause(); else audio.play().catch(() => {});
+    if (document.hidden) { if (playing && !audio.paused) { away = true; audio.pause(); } }
+    else if (away) { away = false; if (playing) start(); }
   });
 
   /* what the player says next to its button */
@@ -503,10 +519,11 @@
   /* -------------------------------------------------- the sleeve */
   function openSleeve() {
     if (!current) return;
+    address(current);                                 // also when it is opened a second time, so that the back button closes it again
     room.classList.add('notes-open');
     sleeve.inert = false; wall.inert = true;
     say();
-    sleeve.focus({ preventScroll: true });
+    card.focus({ preventScroll: true });              // now the keys scroll the text
   }
   function closeSleeve() {
     clearTimeout(opening);
@@ -520,7 +537,13 @@
     button(id).focus({ preventScroll: true });
   }
   $('back').addEventListener('click', closeSleeve);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeSleeve(); });
+  addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
+    if (e.key === 'Escape') closeSleeve();
+    // the keys that scroll belong to the text while it is open, also after a click on the player or in the top line
+    const on = document.activeElement, scrolls = e.key === ' ' ? on === document.body : /^(Page|Home$|End$|Arrow(Up|Down)$)/.test(e.key);
+    if (scrolls && !e.ctrlKey && !e.altKey && !e.metaKey && room.classList.contains('notes-open') && on !== fader && !card.contains(on)) card.focus({ preventScroll: true });
+  });
 
   const facts = f => `<dl class="facts">${Object.entries(f).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
   const bullets = a => `<ul>${a.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
@@ -535,9 +558,11 @@
     <span class="job-when">${esc(j.when)}${find(j.record) ? `<button type="button" data-play="${esc(j.record)}" aria-label="${word('more')}: ${esc(j.role)}">${word('more')}</button>` : ''}</span>${j.list ? bullets(j.list) : ''}${j.text ? `<p>${esc(j.text)}</p>` : ''}</div></div>`;
   const skill = ([name, used]) => `<li><span>${esc(name)}</span>${(used || []).map(find).filter(Boolean).map(r => `<button type="button" class="proof" data-play="${esc(r.id)}" title="${esc(r.title)}" aria-label="${esc(name)}: ${esc(r.title)}"></button>`).join('')}</li>`;
   card.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) play(b.dataset.play); });
-  const shot = s => `<figure><img src="${esc(s.src)}" alt="${esc(s.alt || '')}" loading="lazy">${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
-  card.addEventListener('click', e => { if (e.target.closest('a[href="#map"]')) { e.preventDefault(); window.openMap(); } });
-  const link = l => `<a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.text)}</a>`;
+  const shapes = {};                                  // the shape of every picture that was there once: its place stays free when the page is written again
+  card.addEventListener('load', e => { const i = e.target; if (i.naturalWidth) shapes[i.getAttribute('src')] = `${i.naturalWidth} / ${i.naturalHeight}`; }, true);
+  const shot = s => `<figure><img src="${esc(s.src)}" alt="${esc(s.alt || '')}" loading="lazy"${shapes[s.src] ? ` style="aspect-ratio: ${shapes[s.src]}"` : ''}>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
+  card.addEventListener('click', e => { if (e.target.closest('a[href="#map"]')) { e.preventDefault(); window.openMap?.(); } });
+  const link = l => `<a href="${esc(l.url)}"${/^https?:|\.pdf$/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.text)}</a>`;
 
   function part(p) {
     return `<section class="part">${p.heading ? `<h3>${esc(p.heading)}</h3>` : ''}${p.when ? `<p class="when">${esc(p.when)}</p>` : ''}` +
@@ -594,7 +619,7 @@
     $('next').prepend(small);
     $('next').addEventListener('click', () => play(next.id));
     card.scrollTop = 0;
-    card.classList.toggle('still', !!still);          // no second performance when only the language changes
+    card.classList.toggle('still', !!still);          // no second performance when only the language changes, or on the way back
     paint();
   }
   function paint() {                                  // the sleeve picture is drawn to fit the space it has
@@ -639,7 +664,7 @@
       setTimeout(() => removeEventListener('click', stop, true), 60);
       if (ev.type === 'pointercancel') over = onPlatter;
       if (!onPlatter) { if (over) play(id, { el }); else goHome(id, el); }
-      else if (over) fly(el, spot(slot), 240).then(() => { el.remove(); if (slot.firstChild) slot.firstChild.style.visibility = ''; resume(); openSleeve(); });
+      else if (over) fly(el, spot(slot), 240).then(() => { el.remove(); if (slot.firstChild) slot.firstChild.style.visibility = ''; if (!quiet) resume(); openSleeve(); });
       else putBack(el);
     };
     addEventListener('pointermove', drag, { passive: false }); addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
@@ -663,12 +688,14 @@
   });
 
   /* ------------------------------------------- links such as yoursite/#cv */
-  let skipRoute = false;
+  let ours = 0;                                       // addresses that were written here, and not by the browser's buttons
+  const asked = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; } };
+  function address(id) { if (asked() !== id) { ours++; location.hash = id; } }
   function route() {
-    if (skipRoute) { skipRoute = false; return; }
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (id === 'map') window.openMap();
-    else if (find(id)) { const still = closed() || !playing; open(true); play(id, { still }); }
+    if (ours) { ours--; return; }
+    const id = asked();
+    if (id === 'map') window.openMap?.();             // js/map.js comes last and looks for itself when the page is new
+    else if (find(id)) { const still = closed() || !playing; open(true); play(id, { still, at: seen.get(id) }); }
     else if (!closed()) closeSleeve();
   }
   addEventListener('hashchange', route);
@@ -678,5 +705,6 @@
   function fit() { if (closed()) stepBack(); hang(); paint(); }
   fit();
   route();
+  if (window.clickedEarly) open();                    // a click that came before this script, see index.html
   if (document.fonts) document.fonts.ready.then(fit);
 })();
