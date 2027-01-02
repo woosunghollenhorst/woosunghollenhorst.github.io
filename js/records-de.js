@@ -158,7 +158,8 @@ window.GERMAN = {
           'Außerdem': 'pandas, scikit-learn, Quarto, Git und GitHub, Looker, Predictive Modelling, Stakeholder-Kommunikation, interkulturelle Zusammenarbeit, Lösungsorientierung',
           'Sprachen': 'Deutsch, Englisch und Koreanisch, alle fließend',
           'Nationalität': 'Deutsch',
-          'Referenzen': 'Auf Anfrage'
+          'Referenzen': 'Auf Anfrage',
+          'E-Mail': OWNER.email
         }
       }
     ]

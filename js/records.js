@@ -230,7 +230,8 @@ window.RECORDS = [
           'Also': 'pandas, scikit-learn, Quarto, Git and GitHub, Looker, predictive modelling, stakeholder communication, cross-cultural collaboration, problem solving',
           'Languages': 'English, German and Korean, all fluent',
           'Nationality': 'German',
-          'References': 'Available on request'
+          'References': 'Available on request',
+          'Email': OWNER.email
         }
       }
     ]

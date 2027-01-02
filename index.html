@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Woo-Sung Hollenhorst</title>
+<title>Woo-Sung Hollenhorst, business analytics portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Open the record box and put on a project. The portfolio of Woo-Sung Hollenhorst: forecasting, sentiment analysis, Power BI, business intelligence and B2B sales, each with its own jazz tune.">
+<meta name="description" content="Business analytics graduate with experience in business intelligence, sales and project management. Each project is a record with its own jazz tune.">
 <meta name="theme-color" content="#e7b78d">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Woo-Sung Hollenhorst">
-<meta property="og:description" content="Open the record box and put on a project. Each one has its own jazz tune.">
+<meta property="og:title" content="Woo-Sung Hollenhorst, business analytics portfolio">
+<meta property="og:description" content="Business analytics graduate with experience in business intelligence, sales and project management. Each project is a record with its own jazz tune.">
 <!-- these two need the full address of the finished site -->
 <meta property="og:url" content="https://woosunghollenhorst.github.io/">
 <meta property="og:image" content="https://woosunghollenhorst.github.io/images/preview.jpg">
@@ -166,6 +166,15 @@
   <ul class="atlas-names" id="the-atlas-names"></ul>
 </dialog>
 
+<!-- A picture from a record, large -->
+<dialog class="atlas picture" id="the-picture" tabindex="-1" aria-labelledby="the-picture-title">
+  <div class="atlas-head">
+    <h2 id="the-picture-title"></h2>
+    <button type="button" id="the-picture-close" aria-label="Close the picture" data-name="pictureClose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="picture-pane" id="the-picture-pane"></div>
+</dialog>
+
 <noscript>
   <p class="plain">This record box needs JavaScript to open. You can <a href="cv/Woo-Sung-Hollenhorst-CV.pdf">read the CV as a PDF</a> or write to <a href="mailto:woohollenhorst@gmail.com">woohollenhorst@gmail.com</a>.</p>
 </noscript>
@@ -182,6 +191,7 @@
 <script src="js/room.js"></script>
 <script src="js/seasons.js"></script>
 <script src="js/player.js"></script>
+<script src="js/pictures.js"></script>
 <!-- the map is the largest part, so it only starts to load once the box can be opened -->
 <script>for (const name of ['places', 'world', 'flags', 'map']) { const s = document.createElement('script'); s.src = `js/${name}.js`; s.async = false; document.body.append(s); }</script>
 </body>

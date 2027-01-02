@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  const RECORDS = window.RECORDS, OWNER = window.OWNER;
+  const RECORDS = window.RECORDS, OWNER = window.OWNER, TITLE = document.title;
   const $ = id => document.getElementById('the-' + id);   // own ids carry a prefix, so that links such as #cv belong to the records
   if (!RECORDS || !OWNER) {                           // a typing mistake in records.js: say where to look
     const note = document.createElement('p');
@@ -26,6 +26,7 @@
   const coarse = matchMedia('(pointer: coarse)');
   const upright = matchMedia('(max-aspect-ratio: 1/1), (max-width: 820px) and (max-aspect-ratio: 13/10)');   // lid above the base
   const tight = matchMedia('(max-width: 1100px), (max-aspect-ratio: 1/1), (max-height: 500px)');   // names only
+  const slim = matchMedia('(max-aspect-ratio: 1/1) and (max-width: 599px) and (max-height: 790px), (max-height: 500px) and (min-aspect-ratio: 1/1)');   // phones
 
   const ARM = { rest: -1, start: 13, end: 32 };   // degrees: parked, first groove, last groove
   const TURN = 4200;                                  // one calm turn of the record, in ms
@@ -117,7 +118,7 @@
     $('wall-name').textContent = OWNER.name;
     $('shut').title = word('close');
     $('shut').setAttribute('aria-label', `${OWNER.name}. ${word('close')}`);
-    $('reach').innerHTML = [[word('email'), 'mailto:' + OWNER.email], ['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]]
+    $('reach').innerHTML = [[OWNER.email, 'mailto:' + OWNER.email], ['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]]
       .map(([t, u]) => `<a href="${esc(u)}"${u.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(t)}</a>`).join('');
   }
   names();
@@ -133,29 +134,29 @@
     const W = list.clientWidth - 16, H = list.clientHeight, n = RECORDS.length, small = tight.matches;
     if (!W || !H) return;
     const items = [...list.children], widths = what => items.map(li => li.querySelector(what).offsetWidth);
-    const gapX = small ? 13 : 22, gapY = small ? 4 : 12, apart = small ? 7 : 16, min = small ? 41 : 72;
-    list.style.setProperty('--text', 1);
+    const gapX = small ? 13 : 22, gapY = small ? 4 : 12, apart = small ? 7 : 16, min = small ? 41 : 64;
+    list.style.setProperty('--text', 1); list.style.setProperty('--line', 1);
     [list, ...items].forEach(e => e.classList.remove('short', 'bare'));
     const sample = list.querySelector('.rec'), tall = () => sample.offsetHeight - sample.querySelector('.hang').offsetHeight;
     let about = widths('.rec-off'), words = tall(), long = widths('.rec-long');
     list.classList.add('short');
     let short = widths('.rec-short');
-    const both = names => names.map((w, i) => Math.max(w, about[i]));
+    const both = (names, line = 1) => names.map((w, i) => Math.max(w, about[i] * line));
 
-    const clear = (rows, names, scale) => {           // neighbours keep apart, and nobody hangs over the edge
-      const cell = W / Math.max(...rows);
+    const clear = (rows, names, scale, line = 1) => { // neighbours keep apart, and nobody hangs over the edge
+      const cell = W / Math.max(...rows), gap = line < 1 ? apart * .75 : apart;
       let i = 0;
       return rows.every(k => {
         const row = names.slice(i, i += k).map(w => w * scale);
-        return row.every((w, j) => w <= cell + 20 && (!j || (w + row[j - 1]) / 2 + apart <= cell));
+        return row.every((w, j) => w <= cell + 20 && (!j || (w + row[j - 1]) / 2 + gap <= cell));
       });
     };
-    const fit = (what, scale) => {                    // the best arrangement when the names are this wide
-      const names = both(what);
-      let best = { d: 0, rows: [n], what, names, scale };
+    const fit = (what, scale, line = 1) => {          // the best arrangement when the names are this wide
+      const names = both(what, line);
+      let best = { d: 0, rows: [n], what, names, scale, line };
       for (let most = 1; most <= n; most++) {
         const rows = rowsOf(n, most), d = Math.min(W / Math.max(...rows) - gapX, H / rows.length - words * scale - gapY, 330);
-        if (d > best.d && (clear(rows, names, scale) || (most < 3 && d > 60))) best = { ...best, d, rows };
+        if (d > best.d && (clear(rows, names, scale, line) || (most < 3 && d > 60))) best = { ...best, d, rows };
       }
       return best;
     };
@@ -166,7 +167,8 @@
       return pick;
     };
     let pick = choose();
-    if (pick.d < min && !small) {                     // a low window: leave out the second line under the names
+    if (pick.d < 72 && !small) for (const line of [.9, .87, .84]) { const other = fit(short, 1, line); if (other.d > pick.d * 1.12) pick = other; }      // a low window: smaller letters in the second line
+    if (pick.d < min && !small) {                     // or, if that isn't enough, no second line
       list.classList.add('bare');
       about = about.map(() => 0); words = tall();
       pick = choose();
@@ -184,7 +186,8 @@
       const rows = fill(cols);
       pick = { rows, what: short, names: both(short), scale: 1, d: Math.min(W / cols - gapX, Math.max(small ? 62 : min, H / 2.5 - words - (small ? 10 : 18))) };
     }
-    const wide = Math.max(...pick.rows), cell = sideways ? 1e4 : W / wide, now = [...pick.names];
+    const wide = Math.max(...pick.rows), cell = sideways ? 1e4 : W / wide, now = [...pick.names], line = pick.line || 1;
+    about = about.map(w => w * line);
     let i = 0;
     pick.rows.forEach((k, r) => {
       const first = scrolls ? 1 : wide - k + 1;       // shorter rows hang in the middle
@@ -199,7 +202,7 @@
     list.classList.remove('short');
     list.classList.toggle('scrolls', scrolls);
     list.classList.toggle('sideways', sideways);
-    list.style.setProperty('--text', pick.scale);
+    list.style.setProperty('--text', pick.scale); list.style.setProperty('--line', line);
     list.style.setProperty('--cols', wide * 2);
     list.style.setProperty('--d', Math.floor(pick.d) + 'px');
     list.querySelectorAll('.hang').forEach(h => shineAt(h, h.querySelector('.disc')));
@@ -271,7 +274,7 @@
   box.addEventListener('pointerleave', () => { if (!room.classList.contains('closing')) room.classList.remove('hush'); });
   function clean() {                                  // the address and the page title without a record
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* not allowed in some previews */ }
-    document.title = OWNER.name;
+    document.title = TITLE;
   }
   $('shut').addEventListener('click', e => {          // but not with the second half of a double click on "Back to the records"
     e.stopPropagation();
@@ -560,7 +563,8 @@
   card.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) play(b.dataset.play); });
   const shapes = {};                                  // the shape of every picture that was there once: its place stays free when the page is written again
   card.addEventListener('load', e => { const i = e.target; if (i.naturalWidth) shapes[i.getAttribute('src')] = `${i.naturalWidth} / ${i.naturalHeight}`; }, true);
-  const shot = s => `<figure><img src="${esc(s.src)}" alt="${esc(s.alt || '')}" loading="lazy"${shapes[s.src] ? ` style="aspect-ratio: ${shapes[s.src]}"` : ''}>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;
+  const shot = s => `<figure><span class="shot"><img src="${esc(s.src)}" alt="${esc(s.alt || '')}" loading="lazy"${shapes[s.src] ? ` style="aspect-ratio: ${shapes[s.src]}"` : ''}>
+    <button type="button" class="enlarge" aria-label="${word('enlarge')}${s.caption ? ': ' + esc(s.caption) : ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button></span>${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`;      // js/pictures.js shows it large
   card.addEventListener('click', e => { if (e.target.closest('a[href="#map"]')) { e.preventDefault(); window.openMap?.(); } });
   const link = l => `<a href="${esc(l.url)}"${/^https?:|\.pdf$/i.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.text)}</a>`;
 
@@ -592,12 +596,13 @@
     const duel = cover.duel ? window.duelRecord(cover.duel) : '';
     counted = 0;
     card.innerHTML =
-      `<header class="cover${career ? ' has-career' : duel ? ' has-duel' : ''}" style="--bg:${bg};--fg:${fg};--main:${main};--main-ink:${inkOn(main)}">
+      `<p class="on-paper"><b>${esc(OWNER.name)}</b><span>${esc(OWNER.email)}</span><span>${esc(location.host)}</span></p>
+       <header class="cover${career ? ' has-career' : duel ? ' has-duel' : ''}" style="--bg:${bg};--fg:${fg};--main:${main};--main-ink:${inkOn(main)}">
          <div class="cover-text"><h2 id="the-sleeve-title">${esc(rec.heading || rec.title)}</h2>${rec.intro ? `<p>${esc(rec.intro)}</p>` : ''}${career ? links : ''}</div>
          ${career || duel || `<div class="cover-art" data-main="${main}" data-quiet="${fg}30">${picture}</div>`}
        </header>
        <div class="sheet" style="--day:${day};--day-ink:${inkOn(day)};--night:${night};--night-ink:${inkOn(night)}">
-         ${duel && rec.intro ? `<p class="part lead">${esc(rec.intro)}</p>` : ''}
+         ${(career || duel) && rec.intro ? `<p class="part lead">${esc(rec.intro)}</p>` : ''}
          ${rec.facts ? `<section class="part">${facts(rec.facts)}</section>` : ''}
          ${(rec.notes || []).map(part).join('')}
          ${career ? '' : links}
@@ -620,7 +625,38 @@
     $('next').addEventListener('click', () => play(next.id));
     card.scrollTop = 0;
     card.classList.toggle('still', !!still);          // no second performance when only the language changes, or on the way back
-    paint();
+    lay(); paint();
+  }
+  /* what has to be in the first view: on the CV the text looks in under the big record, and in the guessing game the answers are in sight */
+  function lay() {
+    const H = card.clientHeight, W = card.clientWidth, cover = card.querySelector('.cover');
+    const career = card.querySelector('.career'), row = card.querySelector('.duel-row');
+    const look = (...on) => ['brief', 'snug', 'tight', 'after'].forEach(c => card.classList.toggle(c, on.includes(c)));      // brief: the introduction stands below. snug, tight: the game moves closer together. after: its record comes below the answers
+    look(); card.style.removeProperty('--less');
+    if (!H) return;
+    if (career) {
+      const text = () => cover.querySelector('.cover-text').offsetHeight;
+      const below = parseFloat(getComputedStyle(cover).paddingBottom) + 26 + parseFloat(getComputedStyle(card).fontSize) * 2.2;      // room for the first heading
+      let d = H - text() - below;
+      if (d < 300) { look('brief'); d = H - text() - below; }
+      if (d < 265) {                                  // a low window: a larger record that is cut off at the edge also shows that there is more
+        look();
+        if (text() > H - 130) look('brief');
+        d = Math.max(340, H - text() + 80);
+      }
+      d = Math.floor(Math.min(d, 640, W - (W > 480 ? 36 : 20)));
+      career.style.setProperty('--d', d + 'px');
+      career.classList.toggle('little', d < 400);     // larger letters on a small record
+    }
+    if (row) {
+      const end = () => row.getBoundingClientRect().bottom - cover.getBoundingClientRect().top;
+      if (slim.matches || cover.offsetHeight > H - 40) look('brief');
+      if (end() > H - 12) look('brief', 'snug');
+      if (end() > H - 12) look('brief', 'snug', 'tight');
+      const less = Math.ceil(end() - H + 5);          // a few pixels missing: a smaller record. More than that, as on a phone held sideways: the record below the answers
+      if (less > 16) look('brief', 'snug', 'tight', 'after');
+      else if (less > 0) card.style.setProperty('--less', less + 'px');
+    }
   }
   function paint() {                                  // the sleeve picture is drawn to fit the space it has
     const art = card.querySelector('.cover-art'), rec = current && find(current);
@@ -702,7 +738,7 @@
 
   let resize = 0;
   addEventListener('resize', () => { cancelAnimationFrame(resize); resize = requestAnimationFrame(fit); });
-  function fit() { if (closed()) stepBack(); hang(); paint(); }
+  function fit() { if (closed()) stepBack(); hang(); lay(); paint(); }
   fit();
   route();
   if (window.clickedEarly) open();                    // a click that came before this script, see index.html
