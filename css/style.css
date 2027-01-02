@@ -357,8 +357,8 @@ svg, img { display: block; max-width: 100%; }
 .cover.has-career { grid-template-columns: minmax(0, 1fr); padding-bottom: clamp(16px, 3.4vh, 32px); }
 .has-career .cover-text { padding-top: clamp(18px, 3.4vh, 30px); padding-bottom: clamp(12px, 2.2vh, 20px); }
 .has-career .cover-text p { max-width: 34em; }
-.has-career .links { margin-top: clamp(14px, 2.2vh, 20px); }
-.has-career .links a { background: var(--main); color: var(--main-ink); }
+.has-career .links { margin-top: clamp(14px, 2.2vh, 20px); gap: 10px; }
+.has-career .links a { padding-inline: 19px; background: var(--main); color: var(--main-ink); }
 .has-career .links a + a { background: none; color: var(--fg); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg) 55%, transparent); }
 .career { --d: min(100cqi - 20px, 340px); --unit: calc(var(--d) / 100); position: relative; width: var(--d); height: var(--d); margin: 0 auto; }
 .career > * { position: absolute; inset: 0; }
